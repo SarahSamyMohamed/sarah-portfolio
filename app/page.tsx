@@ -32,7 +32,7 @@ export default function Home() {
         </div>
       </section>
       <div className="wrap">
-        <MetricStrip />
+        <MetricStrip animate />
       </div>
       <ChapterDivider work />
       <section className="wrap blockspace" id="cases">

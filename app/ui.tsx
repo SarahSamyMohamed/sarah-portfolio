@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Heading from "./heading";
 import Link from "next/link";
+import MetricCounter from "./metric-counter";
 import { media, art } from "@/data/media";
 import { areas } from "@/data/content";
 import type { Project } from "@/data/projects";
@@ -37,31 +38,36 @@ export function AssetFrame({
     </div>
   );
 }
-export function MetricStrip({ full = false }: { full?: boolean }) {
+export function MetricStrip({
+  full = false,
+  animate = false,
+}: {
+  full?: boolean;
+  animate?: boolean;
+}) {
   return (
     <div className="metrics">
       {[
         ["5+", "Years of experience"],
         ["55+", "Successful projects"],
         ["10+", "Industries"],
+        ["10+", "Designers mentored"],
         ...(full
           ? [
-              ["10+", "Designers mentored"],
               ["50%+", "Less development time"],
               ["~80%", "Less initial project setup time"],
             ]
           : []),
-      ].map(([n, l]) => (
+      ].map(([n, l], i) => (
         <div key={l}>
-          <strong>{n}</strong>
+          {animate ? (
+            <MetricCounter value={n} delay={i * 125} />
+          ) : (
+            <strong>{n}</strong>
+          )}
           {l}
         </div>
       ))}
-      {!full && (
-        <Link className="cta" href="/about">
-          All highlights ↗
-        </Link>
-      )}
     </div>
   );
 }

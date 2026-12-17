@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 
 const targets = [
-  "main .metrics > *",
   "main h2",
   ".chapter strong",
   ".chapter .wrap > div",
