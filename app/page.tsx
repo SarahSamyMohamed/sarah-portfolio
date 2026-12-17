@@ -23,7 +23,6 @@ export default function Home() {
             <em>Sarah</em>
           </h1>
           <p>Senior UI/UX Designer &amp; Design Systems Expert</p>
-          <p>Selected UI/UX work from 55+ projects over 5+ years.</p>
           <a className="cta" href="#selected">
             Explore selected work ↓
           </a>
