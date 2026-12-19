@@ -284,8 +284,9 @@ em {
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-red);
-  top: -34%;
-  left: -18%;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
   z-index: -1;
 }
 .metrics {
@@ -450,11 +451,6 @@ figcaption {
 }
 .hero p {
   text-wrap: balance;
-}
-@media (min-width: 1025px) {
-  .portrait:before {
-    left: -5%;
-  }
 }
 .placeholder {
   border: 1px solid #555;
