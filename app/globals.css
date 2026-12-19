@@ -266,8 +266,8 @@ em {
   margin-bottom: 10px;
 }
 .chapter {
-  background: var(--color-mustard);
-  color: black;
+  background: transparent;
+  color: var(--color-mustard);
   padding-block: 64px;
   min-height: 40svh;
   display: flex;
@@ -300,11 +300,11 @@ em {
   }
 }
 .chapter a {
-  color: black;
+  color: var(--color-mustard);
   font-weight: 600;
 }
 .chapter :focus-visible {
-  outline-color: black;
+  outline-color: var(--color-mustard);
 }
 .feature,
 .entry,
