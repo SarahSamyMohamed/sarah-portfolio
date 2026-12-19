@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Heading from "./heading";
 import HomeMotion from "./home-motion";
+import HeroGreeting from "./hero-greeting";
 import { projects } from "@/data/projects";
 import { about } from "@/data/content";
 import {
@@ -18,7 +19,7 @@ export default function Home() {
       <section className="wrap hero gridline">
         <div>
           <h1>
-            <span>Hi</span> <span>I’m</span>
+            <HeroGreeting /> <span>I’m</span>
             <br />
             <em>Sarah</em>
           </h1>
