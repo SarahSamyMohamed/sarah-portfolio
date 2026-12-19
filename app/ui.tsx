@@ -107,7 +107,7 @@ export function ProjectFeature({ p, index }: { p: Project; index: number }) {
       <Preview p={p} />
       <div>
         <span className="tag">
-          0{index + 1} / {p.mobile ? "Mobile app" : "Website"}
+          {p.mobile ? "Mobile app" : "Website"}
         </span>
         <h3>{p.name}</h3>
         <p>{p.premise}</p>
