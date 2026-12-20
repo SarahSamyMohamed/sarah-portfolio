@@ -6,9 +6,6 @@ const greetings: { text: string; lang: string; dir?: "rtl" | "ltr" }[] = [
   { text: "Hi", lang: "en" },
   { text: "أهلاً", lang: "ar", dir: "rtl" },
   { text: "안녕", lang: "ko" },
-  { text: "Hola", lang: "es" },
-  { text: "Salut", lang: "fr" },
-  { text: "Ciao", lang: "it" },
 ];
 
 type Phase = "idle" | "out" | "prep" | "in";

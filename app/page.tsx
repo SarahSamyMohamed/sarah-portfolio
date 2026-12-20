@@ -5,7 +5,6 @@ import HeroGreeting from "./hero-greeting";
 import { projects } from "@/data/projects";
 import { about } from "@/data/content";
 import {
-  ChapterDivider,
   ProjectFeature,
   ProjectGallery,
   AssetFrame,
@@ -24,7 +23,7 @@ export default function Home() {
             <em>Sarah</em>
           </h1>
           <p>Senior UI/UX Designer &amp; Design Systems Expert</p>
-          <a className="cta" href="#selected">
+          <a className="cta" href="#cases">
             Explore selected work ↓
           </a>
         </div>
@@ -35,7 +34,6 @@ export default function Home() {
       <div className="wrap">
         <MetricStrip animate />
       </div>
-      <ChapterDivider work />
       <section className="wrap blockspace" id="cases">
         <Heading>Case studies</Heading>
         {projects.slice(0, 4).map((p, i) => (
@@ -49,7 +47,6 @@ export default function Home() {
           All nine design projects ↗
         </Link>
       </section>
-      <ChapterDivider />
       <div className="wrap blockspace">
         <ExpertiseSection />
       </div>

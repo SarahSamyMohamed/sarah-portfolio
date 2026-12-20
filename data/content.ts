@@ -5,26 +5,31 @@ export const career = [
   [
     "uxarabia",
     "worked briefly with a Jordanian design agency before starting a UI/UX diploma.",
+    "Dec 2020 – Jan 2021",
   ],
   [
     "Vlaby & Low Calories",
     "freelance UI and prototyping for a chemistry education platform and UI/UX for a UAE diet-based restaurant app.",
+    "Apr 2021 – Jun 2021",
   ],
   [
     "Curawella",
     "UI/UX Designer on startup products and healthcare solutions for medical firms.",
-  ],
-  [
-    "webkeyz",
-    "promoted twice in less than four years, from Junior Designer to Mid-Level Designer to Senior Visual Designer.",
+    "Jul 2021 – Feb 2022",
   ],
   [
     "ALIA ICT",
     "Product Designer for a few months, working on a Saudi hotel reservation system.",
+    "Mar 2022 – May 2022",
+  ],
+  [
+    "webkeyz",
+    "promoted twice in less than four years, from Junior Designer to Mid-Level Designer to Senior Visual Designer.",
+    "Jun 2022 – Oct 2026",
   ],
 ];
 export const contact = [
-  "Let’s connect and build meaningful experiences, and scalable design systems.",
+  "Let’s connect and build\nmeaningful experiences,\nand scalable design systems.",
   "sarahsamy832@gmail.com",
   "https://www.linkedin.com/in/sarah-samy-mohamed/",
 ];
