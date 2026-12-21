@@ -2121,6 +2121,15 @@ figcaption {
   gap: 14px;
 }
 
+.pg-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pg-card-link:hover {
+  color: inherit;
+}
+
 .pg-card-media {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -2147,15 +2156,21 @@ figcaption {
   transition: transform 600ms var(--ease);
 }
 
+.pg-card-media.is-website img {
+  object-position: top center;
+}
+
 .pg-card-media.is-contain img {
   object-fit: contain;
 }
 
-.pg-card:hover .pg-card-media {
+.pg-card:hover .pg-card-media,
+.pg-card-link:focus-visible .pg-card-media {
   border-color: var(--color-mustard);
 }
 
-.pg-card:hover .pg-card-media img {
+.pg-card:hover .pg-card-media img,
+.pg-card-link:focus-visible .pg-card-media img {
   transform: scale(1.035);
 }
 
@@ -2172,6 +2187,7 @@ figcaption {
   border-radius: 50%;
   background: var(--color-mustard);
   color: #000;
+  font: 700 18px/1 var(--geist);
   display: grid;
   place-items: center;
   z-index: 3;
@@ -2187,7 +2203,8 @@ figcaption {
   margin: 0;
 }
 
-.pg-card:hover .pg-go {
+.pg-card:hover .pg-go,
+.pg-card-link:focus-visible .pg-go {
   opacity: 1;
   transform: scale(1);
 }
@@ -2211,7 +2228,8 @@ figcaption {
   z-index: 2;
 }
 
-.pg-card:hover .pg-ov {
+.pg-card:hover .pg-ov,
+.pg-card-link:focus-visible .pg-ov {
   opacity: 1;
 }
 
