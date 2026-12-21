@@ -2,11 +2,10 @@ import Link from "next/link";
 import Heading from "./heading";
 import HomeMotion from "./home-motion";
 import HeroGreeting from "./hero-greeting";
+import ProjectCarousel from "./project-carousel";
 import { projects } from "@/data/projects";
 import { about } from "@/data/content";
 import {
-  ProjectFeature,
-  ProjectGallery,
   AssetFrame,
   MetricStrip,
   ExpertiseSection,
@@ -34,19 +33,22 @@ export default function Home() {
       <div className="wrap">
         <MetricStrip animate />
       </div>
-      <section className="wrap blockspace" id="cases">
-        <Heading>Case studies</Heading>
-        {projects.slice(0, 4).map((p, i) => (
-          <ProjectFeature key={p.slug} p={p} index={i} />
-        ))}
-      </section>
-      <section className="wrap blockspace" id="gallery">
-        <Heading>Design projects</Heading>
-        <ProjectGallery list={[4, 5, 7, 8].map((i) => projects[i])} />
-        <Link className="cta" href="/work#design">
-          All nine design projects ↗
-        </Link>
-      </section>
+      <ProjectCarousel
+        id="cases"
+        title="Case studies"
+        summary="Four end-to-end UI/UX journeys across community living, education, finance and healthcare."
+        items={projects.slice(0, 4)}
+        ctaLabel="View case study"
+      />
+      <ProjectCarousel
+        id="gallery"
+        title="Design projects"
+        summary="Nine mobile and website showcases spanning AI, fintech, real estate, insurance and automotive."
+        items={projects.slice(4)}
+        ctaLabel="View project"
+        archiveHref="/work#design"
+        archiveLabel="All nine design projects"
+      />
       <div className="wrap blockspace">
         <ExpertiseSection />
       </div>
