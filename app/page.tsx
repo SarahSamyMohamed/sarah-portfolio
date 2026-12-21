@@ -29,8 +29,8 @@ const skills = [
 ];
 
 export default function Home() {
-  const rowOne = [...projects.slice(0, 4), ...projects.slice(4, 7)];
-  const rowTwo = projects.slice(7);
+  const rowOne = projects.slice(0, 4);
+  const rowTwo = projects.slice(4);
 
   return (
     <>

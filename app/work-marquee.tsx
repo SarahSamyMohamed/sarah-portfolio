@@ -83,7 +83,7 @@ export default function WorkMarquee({
       <div
         className="mq"
         role="region"
-        aria-label="Selected case studies and projects, row one"
+        aria-label="Case studies, row one"
       >
         <div className="mq-track">
           {rowOne.map((p) => (
