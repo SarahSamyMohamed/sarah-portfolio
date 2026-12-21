@@ -33,6 +33,8 @@ const tabs: { id: FilterId; label: string; count: number }[] = [
 ];
 
 function getCardImage(p: Project) {
+  const cover = media[p.slug + "/cover"];
+  if (cover && cover.status === "available") return cover;
   const file = p.premise
     ? "cover"
     : p.slug === "orbion-ai"
@@ -43,8 +45,11 @@ function getCardImage(p: Project) {
 
 function WorkCard({ p }: { p: Project }) {
   const img = getCardImage(p);
-  const isPhone = !p.premise && p.mobile;
-  const isWebsite = !p.premise && !p.mobile;
+  const hasFullCover = Boolean(
+    media[p.slug + "/cover"] && media[p.slug + "/cover"].status === "available",
+  );
+  const isPhone = !hasFullCover && !p.premise && p.mobile;
+  const isWebsite = !hasFullCover && !p.premise && !p.mobile;
   const kind = p.premise
     ? p.mobile
       ? "Case study · Mobile"

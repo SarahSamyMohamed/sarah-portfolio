@@ -8,6 +8,8 @@ import type { Project } from "@/data/projects";
 import { art, media } from "@/data/media";
 
 function getCardImage(p: Project) {
+  const cover = media[p.slug + "/cover"];
+  if (cover && cover.status === "available") return cover;
   const file = p.premise
     ? "cover"
     : p.slug === "orbion-ai"
@@ -155,8 +157,12 @@ export default function ProjectCarousel({
                   : Math.max(0.24, 1 - absDiff * 0.25);
 
               const img = getCardImage(p);
-              const isPhoneMockup = !p.premise && p.mobile;
-              const isWebsiteMockup = !p.premise && !p.mobile;
+              const hasFullCover = Boolean(
+                media[p.slug + "/cover"] &&
+                  media[p.slug + "/cover"].status === "available",
+              );
+              const isPhoneMockup = !hasFullCover && !p.premise && p.mobile;
+              const isWebsiteMockup = !hasFullCover && !p.premise && !p.mobile;
 
               const cardInner = (
                 <>

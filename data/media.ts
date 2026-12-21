@@ -90,3 +90,32 @@ for (const [file, label] of Object.entries({
   qa: "Quality control reporting",
 }))
   register("expertise/" + file, label, "wide", true);
+
+const coverOverrides: Record<string, { src: string; alt: string }> = {
+  "orbion-ai": {
+    src: "/assets/aistudio/Orbion_d2c2aa9f.png",
+    alt: "Orbion AI — mobile app showcase",
+  },
+  "health-ui": {
+    src: "/assets/aistudio/My_Health_AI_9eb8f265.png",
+    alt: "My Health AI — mobile app showcase",
+  },
+  "forsa-finance": {
+    src: "/assets/aistudio/Forsa_0e733aec.png",
+    alt: "Forsa Finance — mobile app showcase",
+  },
+};
+
+for (const [slug, { src, alt }] of Object.entries(coverOverrides)) {
+  media[slug + "/cover"] = {
+    src,
+    alt,
+    attribution: "Sarah Samy Mohamed · Figma portfolio",
+    optional: false,
+    shape: "wide",
+    status: "available",
+    width: 1370,
+    height: 1080,
+  };
+}
+

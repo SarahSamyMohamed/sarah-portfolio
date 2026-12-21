@@ -195,7 +195,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Health UI",
+    name: "My Health AI",
     slug: "health-ui",
     mobile: true,
     slides: "29",
