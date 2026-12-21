@@ -4,14 +4,14 @@ import { useEffect } from "react";
 
 const targets = [
   "main h2",
-  ".chapter strong",
-  ".chapter .wrap > div",
-  ".feature > div",
-  ".gallery > a",
-  "#gallery > .cta",
-  "main .row",
-  "main .split > div",
-  "#contact > *",
+  ".statement-band",
+  ".jab-story p",
+  ".jab-state .ln",
+  ".marks-slot",
+  ".capx",
+  "#contact .inq-top",
+  "#contact .big-mail",
+  "#contact .inq-row2",
 ].join(",");
 
 export default function HomeMotion() {
