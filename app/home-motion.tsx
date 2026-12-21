@@ -38,23 +38,23 @@ export default function HomeMotion() {
             [
               {
                 opacity: 0,
+                filter: "blur(5px)",
                 transform: words.length
-                  ? "translateY(40%) rotate(2deg)"
+                  ? "translateY(28%)"
                   : artwork
-                    ? "translateY(38px) scale(.95)"
-                    : "translateY(24px)",
+                    ? "translateY(28px) scale(.975)"
+                    : "translateY(18px)",
               },
-              ...(artwork ? [{
-                offset: 0.82,
+              {
                 opacity: 1,
-                transform: "translateY(-3px) scale(.996)",
-              }] : []),
-              { opacity: 1, transform: "none" },
+                filter: "blur(0px)",
+                transform: "none",
+              },
             ],
             {
-              duration: artwork ? 1350 : words.length ? 1150 : 1000,
-              easing: "cubic-bezier(.25,.55,.25,1)",
-              delay: stagger + index * (words.length > 4 ? 65 : 135),
+              duration: artwork ? 950 : words.length ? 800 : 750,
+              easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+              delay: stagger + index * (words.length > 4 ? 45 : 90),
               fill: "backwards",
             },
           );

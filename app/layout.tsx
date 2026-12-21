@@ -3,6 +3,7 @@ import Heading from "./heading";
 import localFont from "next/font/local";
 import Link from "next/link";
 import Header from "./header";
+import AmbientField from "./ambient-field";
 import { contact, links } from "@/data/content";
 const display = localFont({
   src: [
@@ -37,6 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={display.variable + " " + body.variable}>
       <body>
+        <AmbientField />
         <a className="skip" href="#main">
           Skip to content
         </a>
