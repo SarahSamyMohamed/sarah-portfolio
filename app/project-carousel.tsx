@@ -114,9 +114,9 @@ export default function ProjectCarousel({
               const absDiff = Math.abs(rawDiff);
               const isActive = rawDiff === 0;
               const isBackCenter = total === 4 && rawDiff === 2;
-              const isVisible = isBackCenter || absDiff <= 3;
+              const isVisible = isBackCenter || absDiff <= 2;
 
-              const spread = total <= 4 ? 265 : 235;
+              const spread = total <= 4 ? 330 : 295;
               const translateX = isBackCenter
                 ? 0
                 : Math.sign(rawDiff) *
@@ -174,7 +174,7 @@ export default function ProjectCarousel({
                         width={img.width}
                         height={img.height}
                         draggable={false}
-                        sizes="(max-width:700px) 72vw, 310px"
+                        sizes="(max-width:700px) 78vw, 420px"
                       />
                     ) : (
                       <span className="fan-card-fallback">{p.name}</span>
@@ -211,6 +211,7 @@ export default function ProjectCarousel({
                   className="fan-card"
                   style={style}
                   tabIndex={isVisible && !isBackCenter ? 0 : -1}
+                  aria-hidden={!isVisible || undefined}
                   aria-label={`Show ${p.name}`}
                   onClick={() => setActiveIndex(i)}
                 >

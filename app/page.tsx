@@ -19,23 +19,12 @@ export default function Home() {
           <h1>
             <HeroGreeting /> <span>I’m</span>
             <br />
-            <span className="sel-component">
-              <i className="sel-c sel-c-tl" aria-hidden="true" />
-              <i className="sel-c sel-c-tr" aria-hidden="true" />
-              <i className="sel-c sel-c-bl" aria-hidden="true" />
-              <i className="sel-c sel-c-br" aria-hidden="true" />
-              <em>Sarah</em>
-            </span>
+            <em>Sarah</em>
           </h1>
           <p>Senior UI/UX Designer &amp; Design Systems Expert</p>
-          <div className="hero-cta-row">
-            <a className="hero-btn hero-btn-primary" href="#cases">
-              Explore selected work <span aria-hidden="true">↓</span>
-            </a>
-            <a className="hero-btn hero-btn-secondary" href="#contact">
-              Get in touch <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <a className="cta" href="#cases">
+            Explore selected work ↓
+          </a>
         </div>
         <div className="portrait">
           <AssetFrame id="sarah/portrait" />
