@@ -8,6 +8,7 @@ export type Project = {
   description: string;
   story: [string, string][];
   links: [string, string][];
+  prototype?: { title: string; src: string };
 };
 export const projects: Project[] = [
   {
@@ -155,6 +156,10 @@ export const projects: Project[] = [
       ],
     ],
     links: [],
+    prototype: {
+      title: "Baheya Website interactive Figma prototype",
+      src: "https://embed.figma.com/proto/XrQoXXxvjJliNKvZ3CLj92/Baheya-Website?node-id=3719-1588&p=f&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=3719%3A1588&embed-host=share",
+    },
   },
   {
     name: "Orbion AI",

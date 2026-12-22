@@ -1,10 +1,10 @@
 import dimensions from "./dimensions.json";
 import { projects } from "./projects";
 export const art: Record<string, string[]> = {
-  "madinet-masr-community": ["cover", "before", "after-01", "after-02"],
-  "the-knowledge-hub": ["cover", "before", "after", "outcome", "mobile"],
+  "madinet-masr-community": ["cover", "before", "after-01", "after-02", "outcome"],
+  "the-knowledge-hub": ["cover", "before", "after", "outcome"],
   "safe-investments": ["cover", "dashboard", "value", "outcome"],
-  baheya: ["cover", "before", "after"],
+  baheya: ["cover", "before", "outcome"],
   "orbion-ai": [
     "dark-03",
     "light",
@@ -30,6 +30,7 @@ type Asset = {
   shape: string;
   src: string;
   poster?: string;
+  sharp?: boolean;
 } & (
   { status: "available"; width: number; height: number } | { status: "missing" }
 );
@@ -104,6 +105,30 @@ const coverOverrides: Record<string, { src: string; alt: string }> = {
     src: "/assets/aistudio/Forsa_0e733aec.png",
     alt: "Forsa Finance — mobile app showcase",
   },
+  "beats-ai": {
+    src: "/assets/aistudio/beats_0d0a3874.png",
+    alt: "Beats AI — website showcase",
+  },
+  dsgnr: {
+    src: "/assets/aistudio/dsgnr_19ad845c.png",
+    alt: "Dsgnr — website showcase",
+  },
+  "toyota-amtc": {
+    src: "/assets/aistudio/toyota_c5ef4760.png",
+    alt: "Toyota AMTC — website showcase",
+  },
+  "deraya-insurance": {
+    src: "/assets/aistudio/deraya_5fc124c6.png",
+    alt: "Deraya Insurance — website showcase",
+  },
+  "alchemy-experience": {
+    src: "/assets/aistudio/alchemy_ece7e52a.png",
+    alt: "Alchemy Experience — website showcase",
+  },
+  "saadiyat-shores": {
+    src: "/assets/aistudio/sadiyat_7b98756e.png",
+    alt: "Saadiyat Shores — website showcase",
+  },
 };
 
 for (const [slug, { src, alt }] of Object.entries(coverOverrides)) {
@@ -118,4 +143,60 @@ for (const [slug, { src, alt }] of Object.entries(coverOverrides)) {
     height: 1080,
   };
 }
+
+media["the-knowledge-hub/outcome"] = {
+  src: "/assets/aistudio/tkh_496d9abc.png",
+  alt: "The Knowledge Hub Universities (TKH) — final interface",
+  attribution: "Sarah Samy Mohamed · Figma portfolio",
+  optional: false,
+  shape: "wide",
+  status: "available",
+  width: 1370,
+  height: 1080,
+};
+
+media["safe-investments/outcome"] = {
+  src: "/assets/aistudio/safe_c88a9b05.png",
+  alt: "SAFE Investments — final interface",
+  attribution: "Sarah Samy Mohamed · Figma portfolio",
+  optional: false,
+  shape: "wide",
+  status: "available",
+  width: 1795,
+  height: 1416,
+};
+
+media["madinet-masr-community/outcome"] = {
+  src: "/assets/aistudio/mm_46ad8677.png",
+  alt: "Madinet Masr Community — final interface",
+  attribution: "Sarah Samy Mohamed · Figma portfolio",
+  optional: false,
+  shape: "wide",
+  status: "available",
+  width: 1795,
+  height: 1416,
+};
+
+media["baheya/outcome"] = {
+  src: "/assets/aistudio/baheya_a220703d.png",
+  alt: "Baheya — final interface",
+  attribution: "Sarah Samy Mohamed · Figma portfolio",
+  optional: false,
+  shape: "wide",
+  status: "available",
+  width: 1370,
+  height: 1080,
+};
+
+media["baheya/before"] = {
+  src: "/assets/aistudio/image_6_25cedcc3.png",
+  alt: "Baheya — original experience",
+  attribution: "Sarah Samy Mohamed · Figma portfolio",
+  optional: false,
+  shape: "wide",
+  sharp: true,
+  status: "available",
+  width: 483,
+  height: 1092,
+};
 
