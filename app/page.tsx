@@ -1,14 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
 import HomeMotion from "./home-motion";
-import HeroGreeting from "./hero-greeting";
-import RoleRotator from "./role-rotator";
-import MetricCounter from "./metric-counter";
-import Glyph from "./glyphs";
-import CapabilitySwitcher from "./capability-switcher";
-import WorkMarquee from "./work-marquee";
-import { AssetFrame } from "./ui";
+import TallyProof from "./tally-proof";
+import PathTimeline from "./path-timeline";
+import DesignShowcaseGrid from "./proof-showcase";
+import { CutEdge, HandRing } from "./proof-marks";
 import { projects } from "@/data/projects";
-import { about, career } from "@/data/content";
+import { about } from "@/data/content";
+import { media } from "@/data/media";
 
 const skills = [
   "Figma",
@@ -28,218 +27,462 @@ const skills = [
   "Jira",
 ];
 
+const workCards = [
+  {
+    tone: "c-panel",
+    num: "01",
+    title: "Design systems",
+    body: "RTL/LTR layouts, 4 input types, 8 field states, responsive breakpoint, language, and theme tokens.",
+    href: "/expertise#design-systems",
+  },
+  {
+    tone: "c-mustard",
+    num: "02",
+    title: "Design process",
+    body: "A flexible 19-step workflow from UX audit and discovery through tokenized scaling, handoff, and launch QA.",
+    href: "/expertise#process",
+  },
+  {
+    tone: "c-red",
+    num: "03",
+    title: "Teamwork & mentoring",
+    body: "10+ designers mentored through concept reviews, editorial visual direction, and brand alignment.",
+    href: "/expertise#mentoring",
+  },
+  {
+    tone: "c-paper",
+    num: "04",
+    title: "Workflow ownership",
+    body: "Figma organization, seat cost optimization, XD-to-Figma migration, and QC reporting across teams.",
+    href: "/expertise#workflow",
+  },
+];
+
 export default function Home() {
-  const rowOne = projects.slice(0, 4);
-  const rowTwo = projects.slice(4);
+  const portrait = media["sarah/portrait"];
+  const [mm, tkh, safe, baheya] = projects.slice(0, 4);
+  const designProjects = projects.slice(4);
+
+  const mmOutcome = media["madinet-masr-community/outcome"];
+  const mmAfter = media["madinet-masr-community/after-01"];
+  const tkhOutcome = media["the-knowledge-hub/outcome"];
+  const tkhBefore = media["the-knowledge-hub/before"];
+  const safeOutcome = media["safe-investments/outcome"];
+  const safeDash = media["safe-investments/dashboard"];
+  const baheyaOutcome = media["baheya/outcome"];
 
   return (
     <>
       <HomeMotion />
 
-      <section className="jab-hero" aria-labelledby="hero-h">
-        <div className="wrap">
-          <div className="intro">
-            <p className="intro-who">
-              <b>Sarah Samy Mohamed</b>{" "}
-              <span className="intro-role">
-                Senior UI/UX Designer &amp; Design Systems Expert
-              </span>
-            </p>
-          </div>
+      {/* ---------- Hero: Offset editorial proof headline + portrait + tally ---------- */}
+      <section className="wrap proof-hero" aria-labelledby="hero-h">
+        <h1 id="hero-h" className="proof-h1">
+          <span>
+            I turn <em className="accent-red">messy</em>
+          </span>
+          <span>products into</span>
+          <span>
+            <em className="accent-mustard">clear</em> systems
+          </span>
+          <span>
+            that scale<em className="accent-red">.</em>
+          </span>
+        </h1>
 
-          <div className="jab-hero-main">
-            <div className="jab-hero-copy">
-              <h1 className="jab-disp" id="hero-h">
-                <span className="ln">
-                  <HeroGreeting /> I’m Sarah
-                  <Glyph name="spark" spin className="gl-mustard" />
-                </span>
-                <span className="ln ln-ind">
-                  Clear systems
-                  <span className="dot-red">.</span>
-                  <Glyph name="burst" spin className="gl-mustard" />
-                </span>
-                <span className="ln">
-                  A real <RoleRotator />
-                  <span className="sr-only">
-                    designer, builder, mentor, and partner
+        {portrait?.status === "available" && (
+          <Image
+            src={portrait.src}
+            alt={portrait.alt}
+            width={portrait.width}
+            height={portrait.height}
+            priority
+            sizes="(max-width:900px) 74vw, 430px"
+            className="me"
+          />
+        )}
+
+        <p className="hero-intro">{about}</p>
+
+        <div className="hero-intro vd">
+          <span className="life-note">at a glance</span>
+          <p>
+            Senior UI/UX Designer &amp; Design Systems Expert
+            <i aria-hidden="true">·</i> 5+ years
+            <i aria-hidden="true">·</i> 55+ projects shipped
+            <i aria-hidden="true">·</i> 10+ industries
+            <i aria-hidden="true">·</i> 10+ designers mentored
+          </p>
+        </div>
+
+        <TallyProof />
+      </section>
+
+      {/* ---------- Case Studies Overview ---------- */}
+      <section className="wrap workhead" id="work" aria-labelledby="workh">
+        <h2 id="workh">Things I made, and what they moved</h2>
+        <p className="cs-lead">
+          Four deep UI/UX case studies from the first problem to the outcome —
+          plus nine visual design showcases across mobile and web.
+        </p>
+
+        <div className="case-strip">
+          {[mm, tkh, safe, baheya].map((p, idx) => {
+            const cover = media[p.slug + "/cover"];
+            return (
+              <Link
+                key={p.slug}
+                href={"/work/" + p.slug}
+                className={"cstrip-card cstrip-" + idx}
+              >
+                <div className="cstrip-cv">
+                  {cover?.status === "available" && (
+                    <Image
+                      src={cover.src}
+                      alt={cover.alt}
+                      width={cover.width}
+                      height={cover.height}
+                      sizes="(max-width:900px) 92vw, 24vw"
+                    />
+                  )}
+                </div>
+                <div className="cstrip-ct">
+                  <p className="cstrip-tg">
+                    {p.mobile ? "Mobile app" : "Website"} · Case study 0
+                    {idx + 1}
+                  </p>
+                  <h3>{p.name}</h3>
+                  <p className="cstrip-pr">{p.premise}</p>
+                  <span className="go2">
+                    Read the case <span aria-hidden="true">→</span>
                   </span>
-                  <span className="dot-mustard">.</span>
-                  <Glyph name="clover" className="gl-red" />
-                </span>
-              </h1>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
-              <p className="jab-say">
-                Creating clear, brand-aligned digital experiences{" "}
-                <Glyph name="cross" className="gl-mustard" />, scalable design
-                systems <Glyph name="orbit" spin className="gl-mustard" />, and
-                the foundations that help teams deliver consistently{" "}
-                <Glyph name="tri" className="gl-red" />.
+      {/* ---------- Band 1 (Mustard cut-paper): Madinet Masr Community ---------- */}
+      <article className="band mustard-band" aria-labelledby="cs-mm-h">
+        <CutEdge fill="#eab855" />
+        <div className="band-fill band-mustard">
+          <div className="wrap p-mm">
+            <div className="p-mm-head">
+              <p className="p-tag">Case study 01 · Mobile app</p>
+              <h2 className="lead" id="cs-mm-h">
+                {mm.name}
+              </h2>
+            </div>
+
+            <div className="p-mm-num">
+              <span className="big">5K+</span>
+              <small>Google Play downloads across the community app</small>
+            </div>
+
+            <div className="p-mm-shots">
+              {mmOutcome?.status === "available" && (
+                <Image
+                  src={mmOutcome.src}
+                  alt={mmOutcome.alt}
+                  width={mmOutcome.width}
+                  height={mmOutcome.height}
+                  sizes="(max-width:900px) 92vw, 68vw"
+                  className="mm-main"
+                />
+              )}
+              {mmAfter?.status === "available" && (
+                <Image
+                  src={mmAfter.src}
+                  alt={mmAfter.alt}
+                  width={mmAfter.width}
+                  height={mmAfter.height}
+                  sizes="(max-width:900px) 44vw, 28vw"
+                  className="mm-float"
+                />
+              )}
+            </div>
+
+            <div className="p-mm-copy">
+              <p>{mm.description}</p>
+              <p>{mm.story[1][1]}</p>
+              <p className="go">
+                <Link href={"/work/" + mm.slug}>
+                  Read the Madinet Masr case study →
+                </Link>
               </p>
+            </div>
 
-              <div className="jab-hero-cta">
-                <a className="pill pill-mustard pill-lg" href="#work">
-                  Explore my works <span aria-hidden="true">↓</span>
-                </a>
-                <Link className="pill pill-ghost pill-lg" href="/about">
-                  About Sarah <span aria-hidden="true">↗</span>
+            <div className="p-mm-steps">
+              <ul className="step-stagger" aria-label="Service journey shift">
+                <li>
+                  <span className="step-b">01. Prepare</span>
+                  <em>clear expectations upfront</em>
+                </li>
+                <li>
+                  <span className="step-b">02. Request</span>
+                  <em>structured step-by-step details</em>
+                </li>
+                <li>
+                  <span className="step-b">03. Review</span>
+                  <em>know when payment happens</em>
+                </li>
+                <li>
+                  <span className="step-b">04. Pay</span>
+                  <em>clarity across the whole journey</em>
+                </li>
+              </ul>
+              <p className="hand mm-note">“know exactly what happens next”</p>
+            </div>
+          </div>
+        </div>
+        <CutEdge fill="#eab855" flip />
+      </article>
+
+      {/* ---------- Spread 2 (Dark canvas): The Knowledge Hub Universities ---------- */}
+      <article className="wrap p-tkh" aria-labelledby="cs-tkh-h">
+        <div className="p-tkh-num">
+          <span className="numwrap">
+            <span className="big">3 yrs</span>
+            <HandRing />
+          </span>
+          <p className="p-tkh-sub">
+            of negotiations before the proof of concept was rated the strongest
+            submission and secured the contract
+          </p>
+        </div>
+
+        <div className="p-tkh-text">
+          <p className="p-tag">Case study 02 · Multi-brand website</p>
+          <h2 className="lead" id="cs-tkh-h">
+            {tkh.name}
+          </h2>
+          <p>{tkh.description}</p>
+          <p>{tkh.story[3][1]}</p>
+          <p className="go">
+            <Link href={"/work/" + tkh.slug}>Read the TKH case study →</Link>
+          </p>
+        </div>
+
+        <div className="p-tkh-stack">
+          {tkhOutcome?.status === "available" && (
+            <Image
+              src={tkhOutcome.src}
+              alt={tkhOutcome.alt}
+              width={tkhOutcome.width}
+              height={tkhOutcome.height}
+              sizes="(max-width:900px) 92vw, 60vw"
+              className="tkh-main"
+            />
+          )}
+          {tkhBefore?.status === "available" && (
+            <figure className="tkh-before">
+              <Image
+                src={tkhBefore.src}
+                alt={tkhBefore.alt}
+                width={tkhBefore.width}
+                height={tkhBefore.height}
+                sizes="(max-width:900px) 68vw, 34vw"
+              />
+              <figcaption className="hand">before: color chaos</figcaption>
+            </figure>
+          )}
+        </div>
+      </article>
+
+      {/* ---------- Band (Dark gray cut-paper): SAFE Real Estate Investment App ---------- */}
+      <article className="band paper-band" aria-labelledby="cs-safe-h">
+        <CutEdge fill="#161616" />
+        <div className="band-fill band-paper">
+          <div className="wrap p-safe">
+            <div className="p-safe-head">
+              <p className="p-tag">Case study 03 · Fintech mobile app</p>
+              <h2 className="lead" id="cs-safe-h">
+                {safe.name}
+              </h2>
+            </div>
+
+            <div className="p-safe-shots">
+              {safeOutcome?.status === "available" && (
+                <Image
+                  src={safeOutcome.src}
+                  alt={safeOutcome.alt}
+                  width={safeOutcome.width}
+                  height={safeOutcome.height}
+                  sizes="(max-width:900px) 92vw, 68vw"
+                  className="safe-main"
+                />
+              )}
+              {safeDash?.status === "available" && (
+                <Image
+                  src={safeDash.src}
+                  alt={safeDash.alt}
+                  width={safeDash.width}
+                  height={safeDash.height}
+                  sizes="(max-width:900px) 44vw, 28vw"
+                  className="safe-float"
+                />
+              )}
+            </div>
+
+            <div className="p-safe-copy">
+              <p>{safe.description}</p>
+              <p className="go">
+                <Link href={"/work/" + safe.slug}>
+                  Read the SAFE case study →
+                </Link>
+              </p>
+            </div>
+
+            <div className="p-safe-quote">
+              <p className="said">
+                Pair ownership percentages with{" "}
+                <strong>monetary values</strong> so investors never have to do
+                mental math.
+              </p>
+              <p className="hand safe-note">
+                paid value + current value + stake, together
+              </p>
+            </div>
+          </div>
+        </div>
+        <CutEdge fill="#161616" flip />
+      </article>
+
+      {/* ---------- Band 2 (Red cut-paper): Baheya ---------- */}
+      <article className="band red-band" aria-labelledby="cs-bah-h">
+        <CutEdge fill="#d92f1e" />
+        <div className="band-fill band-red">
+          <div className="wrap p-bah">
+            <div className="p-bah-text">
+              <p className="p-tag">Case study 04 · Nonprofit landing page</p>
+              <h2 className="lead" id="cs-bah-h">
+                {baheya.name}
+              </h2>
+              <p>{baheya.description}</p>
+              <p>{baheya.story[1][1]}</p>
+              <div className="p-bah-actions">
+                <Link className="go-light" href={"/work/" + baheya.slug}>
+                  Read the Baheya case study →
+                </Link>
+                <Link
+                  className="go-proto"
+                  href={"/work/" + baheya.slug + "#Prototype"}
+                >
+                  Open interactive prototype →
                 </Link>
               </div>
             </div>
 
-            <div className="jab-portrait-card">
-              <div className="jab-portrait-inner">
-                <AssetFrame id="sarah/portrait" />
-              </div>
-              <span className="jab-portrait-badge" aria-hidden="true">
-                <i className="mm-dot" />
-                5+ years · 55+ projects
-              </span>
+            <div className="p-bah-shot">
+              {baheyaOutcome?.status === "available" && (
+                <Image
+                  src={baheyaOutcome.src}
+                  alt={baheyaOutcome.alt}
+                  width={baheyaOutcome.width}
+                  height={baheyaOutcome.height}
+                  sizes="(max-width:900px) 92vw, 52vw"
+                />
+              )}
+              <p className="hand bah-note">
+                includes live Figma prototype in a full-width frame
+              </p>
             </div>
           </div>
         </div>
+        <CutEdge fill="#d92f1e" flip />
+      </article>
+
+      {/* ---------- 9 Visual Design Projects (Filterable Grid) ---------- */}
+      <section className="wrap archive-sec" aria-labelledby="archive-h">
+        <DesignShowcaseGrid items={designProjects} />
       </section>
 
-      <section className="jab-statement" aria-labelledby="statement-h">
-        <div className="wrap">
-          <div className="statement-band">
-            <h2 id="statement-h" className="statement-q">
-              I design what slows teams down{" "}
-              <Glyph name="burst" spin className="gl-dark" />, build the{" "}
-              <mark className="st-hl">systems</mark> that scale it, and craft
-              experiences built to{" "}
-              <mark className="st-hl st-red">last.</mark>
-            </h2>
-          </div>
-        </div>
-      </section>
-
-      <section className="jab-sec" id="about-preview" aria-labelledby="story-h">
-        <div className="wrap jab-story-grid">
-          <div className="jab-sec-head">
-            <span className="sec-kicker">About</span>
-            <h2 id="story-h" className="jab-h2">
-              Design systems, then polish
-            </h2>
-          </div>
-          <div className="jab-story">
-            <p>
-              {about} <Glyph name="sqcirc" className="gl-mustard" />
-            </p>
-            <p>
-              From Figma organization and reusable token libraries to localized
-              RTL/LTR flows and design QA, I build clear structure that lets
-              designers, developers, and testers move faster together.{" "}
-              <Glyph name="globe" className="gl-mustard" />
-            </p>
-            <Link className="pill pill-line" href="/about">
-              Read full story <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="jab-sec jab-state" aria-labelledby="state-h">
-        <div className="wrap">
-          <h2 id="state-h" className="state-disp">
-            <span className="ln">
-              <MetricCounter value="5+" delay={0} /> years
-              <span className="dot-mustard">.</span>{" "}
-              <Glyph name="dots" className="gl-mustard" />
-            </span>
-            <span className="ln">
-              <MetricCounter value="55+" delay={120} /> shipped
-            </span>
-            <span className="ln">
-              projects<span className="dot-red">.</span>{" "}
-              <Glyph name="spark" spin className="gl-red" />
-            </span>
-          </h2>
-
-          <p className="state-aside">
-            Across <b>10+ industries</b> including fintech, healthcare,
-            education, community living, real estate, insurance, AI, and
-            automotive — plus <b>10+ designers mentored</b>,{" "}
-            <b>50%+ less development time</b>, and{" "}
-            <b>~80% less initial project setup time</b> through reusable systems
-            and tokens.
+      {/* ---------- How I Work (4 rotated proof cards) ---------- */}
+      <section className="wrap how" id="how" aria-labelledby="how-h">
+        <h2 id="how-h">How I work</h2>
+        <div className="how-side">
+          <p>
+            Reusable design systems and tokens cut development time by{" "}
+            <strong>50%+</strong> and initial project setup time by{" "}
+            <strong>~80%</strong> across mobile and web products.
+          </p>
+          <p>
+            From Figma organization and RTL/LTR token architecture to developer
+            handoff and design QA, I build structure teams can trust.
           </p>
         </div>
+
+        <ul className="how-cards">
+          {workCards.map((c) => (
+            <li key={c.num} className={c.tone}>
+              <Link href={c.href}>
+                <span className="hc-num">{c.num}</span>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+                <span className="hc-more">Explore →</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <p className="how-tools">
+          Design systems, RTL/LTR localization, breakpoint &amp; theme tokens,
+          UX audits, user research, AI wireframing, prototyping, developer
+          handoff, and design QA in Figma, ClickUp, Jira, and Google Sheets.
+        </p>
       </section>
 
-      <section className="jab-marks" aria-labelledby="marks-h">
-        <div className="wrap">
-          <div className="marks-head">
-            <p id="marks-h">Teams &amp; studios I’ve worked with</p>
-            <span className="pill pill-ghost marks-count">
-              <i className="mm-dot" aria-hidden="true" />5 roles · 2020 to 2026
-            </span>
-          </div>
-          <div className="marks-slots">
-            {career.map(([company, , dates]) => (
-              <div className="marks-slot" key={company}>
-                <span className="marks-wm">{company}</span>
-                <span className="marks-date">{dates}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* ---------- Interactive Career Path Timeline ---------- */}
+      <section className="wrap path" id="path" aria-labelledby="path-h">
+        <h2 id="path-h">Path</h2>
+        <p className="path-hint">
+          Move across the timeline to inspect dates from 2020 to 2026, or open
+          any role for details.
+        </p>
+        <PathTimeline />
       </section>
 
-      <section className="jab-sec" id="capabilities" aria-labelledby="cap-h">
-        <div className="wrap">
-          <div className="jab-sec-row">
-            <div>
-              <span className="sec-kicker">Expertise</span>
-              <h2 id="cap-h" className="jab-h2">
-                What I build
-              </h2>
-            </div>
-            <Link className="pill pill-line" href="/expertise">
-              Full expertise <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-          <CapabilitySwitcher />
-        </div>
-      </section>
-
+      {/* ---------- Crossing Skills Ticker Ribbons ---------- */}
       <section
-        className="jab-skills"
+        className="skills-sec"
         aria-label={"Tools and focus areas: " + skills.join(", ")}
       >
-        <div className="skills-row">
-          <ul className="skills-track">
-            {[...skills, ...skills].map((s, i) => (
-              <li
-                key={s + "-" + i}
-                aria-hidden={i >= skills.length || undefined}
-              >
-                <Glyph
-                  name={i % 3 === 0 ? "spark" : i % 3 === 1 ? "dots" : "cross"}
-                  className={i % 4 === 0 ? "gl-red" : "gl-mustard"}
-                />
-                <span>{s}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="wrap skills-head">
+          <h2>Core toolkit</h2>
+          <p className="hand skills-note">built for real handoffs</p>
         </div>
-      </section>
-
-      <section className="jab-sec jab-work" id="work" aria-labelledby="work-h">
-        <div className="wrap">
-          <div className="jab-sec-row">
-            <div>
-              <span className="sec-kicker">Selected work</span>
-              <h2 id="work-h" className="jab-h2">
-                My works
-              </h2>
+        <div className="ribbon-stage">
+          <div className="ribbon ribbon-back" aria-hidden="true">
+            <div className="ribbon-track ribbon-rev">
+              {[...skills, ...skills].map((s, i) => (
+                <span key={"b-" + s + "-" + i} className="ribbon-item">
+                  <span className={i % 2 === 1 ? "rw-serif" : "rw-sans"}>
+                    {s}
+                  </span>
+                  <span className="rw-dot" aria-hidden="true" />
+                </span>
+              ))}
             </div>
-            <Link className="pill pill-mustard" href="/work">
-              All 13 projects <span aria-hidden="true">↗</span>
-            </Link>
+          </div>
+
+          <div className="ribbon ribbon-front">
+            <div className="ribbon-track">
+              {[...skills, ...skills].map((s, i) => (
+                <span
+                  key={"f-" + s + "-" + i}
+                  className="ribbon-item"
+                  aria-hidden={i >= skills.length || undefined}
+                >
+                  <span className={i % 2 === 1 ? "rw-serif" : "rw-sans"}>
+                    {s}
+                  </span>
+                  <span className="rw-dot" aria-hidden="true" />
+                </span>
+              ))}
+            </div>
           </div>
         </div>
-        <WorkMarquee rowOne={rowOne} rowTwo={rowTwo} />
       </section>
     </>
   );

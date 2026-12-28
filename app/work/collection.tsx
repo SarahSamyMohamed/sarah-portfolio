@@ -43,13 +43,12 @@ function getCardImage(p: Project) {
   return media[p.slug + "/" + file];
 }
 
-function WorkCard({ p }: { p: Project }) {
+function WorkCard({ p, index }: { p: Project; index: number }) {
   const img = getCardImage(p);
   const hasFullCover = Boolean(
     media[p.slug + "/cover"] && media[p.slug + "/cover"].status === "available",
   );
   const isPhone = !hasFullCover && !p.premise && p.mobile;
-  const isWebsite = !hasFullCover && !p.premise && !p.mobile;
   const kind = p.premise
     ? p.mobile
       ? "Case study · Mobile"
@@ -60,14 +59,8 @@ function WorkCard({ p }: { p: Project }) {
   const desc = p.premise || p.description.split(". ")[0] + ".";
 
   return (
-    <Link href={"/work/" + p.slug} className="pg-card pg-card-link">
-      <div
-        className={
-          "pg-card-media" +
-          (isPhone ? " is-contain" : "") +
-          (isWebsite ? " is-website" : "")
-        }
-      >
+    <Link href={"/work/" + p.slug} className="wk-card">
+      <div className={"wk-card-media" + (isPhone ? " is-contain" : "")}>
         {img && img.status === "available" ? (
           <Image
             src={img.src}
@@ -79,20 +72,21 @@ function WorkCard({ p }: { p: Project }) {
         ) : (
           <div className="pg-card-empty">{p.name}</div>
         )}
-        <span className="pg-go" aria-hidden="true">
-          ↗
-        </span>
-        <div className="pg-ov" aria-hidden="true">
-          <div className="pg-ov-h">
-            <span className="pg-ov-t">{p.name}</span>
-          </div>
-          <p className="pg-ov-d">{desc}</p>
-          <span className="pill pill-line pg-ov-c">{kind}</span>
-        </div>
       </div>
-      <div className="pg-card-meta">
+
+      <div className="wk-card-meta">
+        <div className="wk-card-top">
+          <span className="wk-card-num">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="wk-card-kind">{kind}</span>
+        </div>
         <h3>{p.name}</h3>
-        <span className="pg-card-tag">{kind}</span>
+        <p className="wk-card-desc">{desc}</p>
+        <span className="wk-card-go">
+          {p.premise ? "Read case study" : "View showcase"}{" "}
+          <span aria-hidden="true">→</span>
+        </span>
       </div>
     </Link>
   );
@@ -127,28 +121,35 @@ export default function Collection() {
   return (
     <section className="wk-sec">
       <div className="wrap">
-        <div className="wk-tabs" role="group" aria-label="Filter projects">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className="wk-tab"
-              aria-pressed={filter === tab.id}
-              onClick={() => setFilter(tab.id)}
-            >
-              <span>{tab.label}</span>
-              <sup>{tab.count}</sup>
-            </button>
-          ))}
+        <div className="wk-filter-row">
+          <div
+            className="proof-switch"
+            role="group"
+            aria-label="Filter projects"
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={filter === tab.id}
+                onClick={() => setFilter(tab.id)}
+              >
+                {tab.label} <sup>{tab.count}</sup>
+              </button>
+            ))}
+          </div>
+          <p className="ds-count" aria-live="polite">
+            Showing {list.length} of {projects.length} projects ({activeTab.label})
+          </p>
         </div>
-
-        <span aria-live="polite" className="sr-only">
-          Showing {activeTab.label}, {list.length} projects
-        </span>
 
         <div className="wk-grid">
           {list.map((p) => (
-            <WorkCard key={p.slug} p={p} />
+            <WorkCard
+              key={p.slug}
+              p={p}
+              index={projects.findIndex((item) => item.slug === p.slug)}
+            />
           ))}
         </div>
       </div>

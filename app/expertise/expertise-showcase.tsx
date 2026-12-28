@@ -4,19 +4,23 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { systems, steps, mentoring, workflow } from "@/data/content";
 import { media } from "@/data/media";
-import Glyph, { type GlyphName } from "../glyphs";
+import { CutEdge } from "../proof-marks";
 
 type FilterId = "all" | "design-systems" | "process" | "mentoring" | "workflow";
 
 const processPhases = [
-  { id: "audit", title: "Audit & discovery", start: 0, end: 4, glyph: "globe" as GlyphName },
-  { id: "definition", title: "Definition", start: 4, end: 8, glyph: "tri" as GlyphName },
-  { id: "visual", title: "Visual design", start: 8, end: 16, glyph: "burst" as GlyphName },
-  { id: "delivery", title: "Delivery", start: 16, end: 19, glyph: "orbit" as GlyphName },
+  { id: "audit", title: "Audit & discovery", start: 0, end: 4, tone: "c-panel" },
+  { id: "definition", title: "Definition", start: 4, end: 8, tone: "c-ink" },
+  { id: "visual", title: "Visual design", start: 8, end: 16, tone: "c-red" },
+  { id: "delivery", title: "Delivery", start: 16, end: 19, tone: "c-paper" },
 ];
 
 const tabs: { id: FilterId; label: string; count: number }[] = [
-  { id: "all", label: "All", count: systems.length + steps.length + mentoring.length + workflow.length },
+  {
+    id: "all",
+    label: "All",
+    count: systems.length + steps.length + mentoring.length + workflow.length,
+  },
   { id: "design-systems", label: "Design systems", count: systems.length },
   { id: "process", label: "Design process", count: steps.length },
   { id: "mentoring", label: "Mentoring", count: mentoring.length },
@@ -26,6 +30,7 @@ const tabs: { id: FilterId; label: string; count: number }[] = [
 const systemCards = [
   {
     asset: "expertise/system",
+    videoSrc: "/assets/aistudio/Design_System_d95e27e4.mp4",
     kicker: "Foundations",
     title: "Reusable system architecture",
     desc: "Built to avoid rebuilding core styles, components, and structure for every project — delivering at least 50% less development time and ~80% less initial project setup time.",
@@ -33,6 +38,7 @@ const systemCards = [
   },
   {
     asset: "expertise/components",
+    videoSrc: "/assets/aistudio/Component_Complexity_e1ae1a8b.mp4",
     kicker: "Components",
     title: "Variants & layer structure",
     desc: "RTL/LTR layouts, 4 input types, 8 field states, and clean properly named layers across teams.",
@@ -40,6 +46,8 @@ const systemCards = [
   },
   {
     asset: "expertise/tokens",
+    videoSrc:
+      "/assets/aistudio/Layer_Structure__Design_Tokens___Hand-Off_7eb0c8a8.mp4",
     kicker: "Tokens",
     title: "Breakpoints, language & theme",
     desc: "One-click responsive breakpoints, font switching, and controlled sub-brand color theming.",
@@ -47,6 +55,8 @@ const systemCards = [
   },
   {
     asset: "expertise/documentation",
+    videoSrc:
+      "/assets/aistudio/Screen_Behavior___interactions_Documentation_919dbfde.mp4",
     kicker: "Specs",
     title: "Screen behavior documentation",
     desc: "Behavior, interactions, and edge cases documented before native Figma annotations.",
@@ -54,26 +64,42 @@ const systemCards = [
   },
 ];
 
-const workflowGlyphs: GlyphName[] = ["sqcirc", "dots", "pinwheel", "cross"];
+const mentorTones = ["c-panel", "c-mustard", "c-paper"];
 
-function MediaCard({
+function ProofMedia({
   assetId,
+  videoSrc,
   kicker,
   title,
   desc,
   contain = false,
+  note,
 }: {
   assetId: string;
+  videoSrc?: string;
   kicker: string;
   title: string;
   desc: string;
   contain?: boolean;
+  note?: string;
 }) {
   const img = media[assetId];
   return (
-    <article className="pg-card">
-      <div className={"pg-card-media" + (contain ? " is-contain" : "")}>
-        {img && img.status === "available" ? (
+    <article className="xp-media-card">
+      <div className={"wk-card-media" + (contain ? " is-contain" : "")}>
+        {videoSrc ? (
+          <video
+            src={videoSrc}
+            poster={img && img.status === "available" ? img.src : undefined}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            aria-label={title}
+          />
+        ) : img && img.status === "available" ? (
           <Image
             src={img.src}
             alt={img.alt}
@@ -82,24 +108,16 @@ function MediaCard({
             sizes="(max-width:760px) 92vw, (max-width:1100px) 46vw, 44vw"
           />
         ) : (
-          <div className="pg-card-empty">
-            <Glyph name="spark" className="gl-mustard" />
-          </div>
+          <div className="pg-card-empty">{title}</div>
         )}
-        <span className="pg-go" aria-hidden="true">
-          <Glyph name="spark" className="pg-go-gl" />
-        </span>
-        <div className="pg-ov">
-          <div className="pg-ov-h">
-            <span className="pg-ov-t">{title}</span>
-          </div>
-          <p className="pg-ov-d">{desc}</p>
-          <span className="pill pill-line pg-ov-c">{kicker}</span>
-        </div>
       </div>
-      <div className="pg-card-meta">
+      <div className="xp-media-meta">
+        <div className="wk-card-top">
+          <span className="wk-card-kind">{kicker}</span>
+          {note && <span className="hand xp-media-note">{note}</span>}
+        </div>
         <h3>{title}</h3>
-        <span className="pg-card-tag">{kicker}</span>
+        <p>{desc}</p>
       </div>
     </article>
   );
@@ -130,215 +148,263 @@ export default function ExpertiseShowcase() {
   const activeTab = tabs.find((t) => t.id === filter)!;
 
   return (
-    <section className="wk-sec">
-      <div className="wrap">
-        <div className="wk-tabs" role="group" aria-label="Filter expertise areas">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className="wk-tab"
-              aria-pressed={filter === tab.id}
-              onClick={() => {
-                setFilter(tab.id);
-                if (typeof window !== "undefined") {
-                  window.history.replaceState(
-                    null,
-                    "",
-                    tab.id === "all" ? "/expertise" : "/expertise#" + tab.id,
-                  );
-                }
-              }}
-            >
-              <span>{tab.label}</span>
-              <sup>{tab.count}</sup>
-            </button>
-          ))}
+    <div className="xp2-root">
+      <div className="wrap xp2-filter-wrap">
+        <div className="wk-filter-row">
+          <div
+            className="proof-switch"
+            role="group"
+            aria-label="Filter expertise areas"
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={filter === tab.id}
+                onClick={() => {
+                  setFilter(tab.id);
+                  if (typeof window !== "undefined") {
+                    window.history.replaceState(
+                      null,
+                      "",
+                      tab.id === "all" ? "/expertise" : "/expertise#" + tab.id,
+                    );
+                  }
+                }}
+              >
+                {tab.label} <sup>{tab.count}</sup>
+              </button>
+            ))}
+          </div>
+          <p className="ds-count" aria-live="polite">
+            Showing {activeTab.label} ({activeTab.count} items)
+          </p>
         </div>
+      </div>
 
-        <span className="sr-only" aria-live="polite">
-          Showing {activeTab.label}, {activeTab.count} items
-        </span>
-
-        {show("design-systems") && (
-          <section className="xp-group" id="design-systems">
-            <div className="xp-group-head">
-              <div>
-                <span className="sec-kicker">01 · Systems</span>
-                <h2>Design systems</h2>
-              </div>
-              <p>
+      {/* ---------- Chapter 01 (Black Canvas): Design Systems ---------- */}
+      {show("design-systems") && (
+        <section
+          className="wl-ch-wrap xp2-sec-first"
+          id="design-systems"
+          aria-labelledby="xp-ds-h"
+        >
+          <div className="wrap wl-ch">
+            <div className="wl-chl">
+              <span className="wl-no">01</span>
+              <span className="wl-nm">Design systems</span>
+            </div>
+            <div className="wl-body">
+              <h2 id="xp-ds-h">Foundations teams can build on</h2>
+              <p className="wl-lead">
                 Reusable, scalable design systems that avoid rebuilding core
                 styles, components, and structure for every project — saving
                 50%+ development time and ~80% initial project setup time.
               </p>
             </div>
-
-            <div className="wk-grid">
-              {systemCards.map((card) => (
-                <div className="xp-card-block" key={card.asset}>
-                  <MediaCard
-                    assetId={card.asset}
-                    kicker={card.kicker}
-                    title={card.title}
-                    desc={card.desc}
-                  />
-                  {card.entries.length > 0 && (
-                    <dl className="xp-entries">
-                      {card.entries.map(([term, def]) => (
-                        <div key={term}>
-                          <dt>{term}</dt>
-                          <dd>{def}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {show("process") && (
-          <section className="xp-group" id="process">
-            <div className="xp-group-head">
-              <div>
-                <span className="sec-kicker">02 · Process</span>
-                <h2>Design process</h2>
-              </div>
-              <p>
-                A flexible 19-step workflow adapted to each project — from UX
-                audit and discovery through tokenized scaling, handoff, and
-                launch QA.
-              </p>
-            </div>
-
-            <div className="xp-phase-grid">
-              {processPhases.map((phase) => {
-                const isOpen = openPhase === phase.id || filter === "process";
-                const items = steps.slice(phase.start, phase.end);
-                return (
-                  <article
-                    key={phase.id}
-                    className={"xp-phase-card" + (isOpen ? " is-open" : "")}
-                  >
-                    <button
-                      type="button"
-                      className="xp-phase-trigger"
-                      aria-expanded={isOpen}
-                      onClick={() =>
-                        setOpenPhase((cur) => (cur === phase.id ? "" : phase.id))
-                      }
-                    >
-                      <span className="xp-phase-top">
-                        <span className="xp-phase-num">
-                          {String(phase.start + 1).padStart(2, "0")}–
-                          {String(phase.end).padStart(2, "0")}
-                        </span>
-                        <Glyph
-                          name={phase.glyph}
-                          spin={isOpen}
-                          className="xp-phase-gl"
-                        />
-                      </span>
-                      <span className="xp-phase-title-row">
-                        <span className="xp-phase-title">{phase.title}</span>
-                        <span className="xp-phase-count">
-                          {items.length} steps {isOpen ? "−" : "+"}
-                        </span>
-                      </span>
-                    </button>
-
-                    {isOpen && (
-                      <ol className="xp-step-list" start={phase.start + 1}>
-                        {items.map(([term, def]) => (
-                          <li key={term}>
-                            <strong>{term}</strong>
-                            <span>{def}</span>
-                          </li>
+            <div className="wl-media-full">
+              <div className="wk-grid">
+                {systemCards.map((card) => (
+                  <div className="xp-card-block" key={card.asset}>
+                    <ProofMedia
+                      assetId={card.asset}
+                      videoSrc={card.videoSrc}
+                      kicker={card.kicker}
+                      title={card.title}
+                      desc={card.desc}
+                    />
+                    {card.entries.length > 0 && (
+                      <dl className="xp-entries">
+                        {card.entries.map(([term, def]) => (
+                          <div key={term}>
+                            <dt>{term}</dt>
+                            <dd>{def}</dd>
+                          </div>
                         ))}
-                      </ol>
+                      </dl>
                     )}
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {show("mentoring") && (
-          <section className="xp-group" id="mentoring">
-            <div className="xp-group-head">
-              <div>
-                <span className="sec-kicker">03 · Leadership</span>
-                <h2>Teamwork &amp; mentoring</h2>
+                  </div>
+                ))}
               </div>
-              <p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Chapter 02 (Mustard Cut-Paper Band): Design Process ---------- */}
+      {show("process") && (
+        <section
+          className="band wl-dec-band wl-tone-mustard xp2-band"
+          id="process"
+          aria-labelledby="xp-proc-h"
+        >
+          <CutEdge fill="#eab855" />
+          <div className="band-fill band-mustard">
+            <div className="wrap wl-ch is-band-ch">
+              <div className="wl-chl">
+                <span className="wl-no">02</span>
+                <span className="wl-nm">Design process</span>
+              </div>
+              <div className="wl-body">
+                <h2 id="xp-proc-h">A flexible 19-step workflow</h2>
+                <p className="wl-lead">
+                  Adapted to each project — from UX audit and discovery through
+                  tokenized scaling, developer handoff, and launch QA.
+                </p>
+              </div>
+              <div className="wl-media-full">
+                <div className="xp-phase-grid">
+                  {processPhases.map((phase) => {
+                    const isOpen =
+                      openPhase === phase.id || filter === "process";
+                    const items = steps.slice(phase.start, phase.end);
+                    return (
+                      <article
+                        key={phase.id}
+                        className={
+                          "xp-phase-card " +
+                          phase.tone +
+                          (isOpen ? " is-open" : "")
+                        }
+                      >
+                        <button
+                          type="button"
+                          className="xp-phase-trigger"
+                          aria-expanded={isOpen}
+                          onClick={() =>
+                            setOpenPhase((cur) =>
+                              cur === phase.id ? "" : phase.id,
+                            )
+                          }
+                        >
+                          <span className="xp-phase-top">
+                            <span className="xp-phase-num">
+                              {String(phase.start + 1).padStart(2, "0")}–
+                              {String(phase.end).padStart(2, "0")}
+                            </span>
+                            <span className="xp-phase-count">
+                              {items.length} steps {isOpen ? "−" : "+"}
+                            </span>
+                          </span>
+                          <span className="xp-phase-title">{phase.title}</span>
+                        </button>
+
+                        {isOpen && (
+                          <ol
+                            className="xp-step-list"
+                            start={phase.start + 1}
+                          >
+                            {items.map(([term, def]) => (
+                              <li key={term}>
+                                <strong>{term}</strong>
+                                <span>{def}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+          <CutEdge fill="#eab855" flip />
+        </section>
+      )}
+
+      {/* ---------- Chapter 03 (Black Canvas): Teamwork & Mentoring ---------- */}
+      {show("mentoring") && (
+        <section
+          className="wl-ch-wrap"
+          id="mentoring"
+          aria-labelledby="xp-ment-h"
+        >
+          <div className="wrap wl-ch">
+            <div className="wl-chl">
+              <span className="wl-no">03</span>
+              <span className="wl-nm">Teamwork &amp; mentoring</span>
+            </div>
+            <div className="wl-body">
+              <h2 id="xp-ment-h">Raising the craft of the team</h2>
+              <p className="wl-lead">
                 Helping designers realign visual strategy, strengthen craft, and
                 earn client sign-off — with 10+ designers mentored.
               </p>
             </div>
-
-            <div className="xp-mentor-stories">
-              {mentoring.map(([label, text], i) => (
-                <article className="xp-story-card" key={label}>
-                  <span className="xp-story-index">0{i + 1}</span>
-                  <h3>{label}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="wk-grid">
-              <MediaCard
-                assetId="expertise/mentoring-before"
-                kicker="Before"
-                title="Initial visual concepts"
-                desc="Early variations that drifted away from the client’s established identity."
-              />
-              <MediaCard
-                assetId="expertise/mentoring-after"
-                kicker="After"
-                title="Revised editorial concept"
-                desc="Asymmetrical typography and overlapping editorial layout aligned with the brand."
-                contain
-              />
-            </div>
-          </section>
-        )}
-
-        {show("workflow") && (
-          <section className="xp-group" id="workflow">
-            <div className="xp-group-head">
-              <div>
-                <span className="sec-kicker">04 · Operations</span>
-                <h2>Workflow ownership</h2>
-              </div>
-              <p>
-                Structuring tools, teams, and quality control so design,
-                development, and testing stay aligned at scale.
-              </p>
-            </div>
-
-            <div className="wk-grid">
-              {workflow.map(([title, desc], i) => (
-                <article className="xp-workflow-card" key={title}>
-                  <div className="xp-wf-top">
+            <div className="wl-media-full xp2-mentor-wrap">
+              <div className="xp-mentor-stories">
+                {mentoring.map(([label, text], i) => (
+                  <article
+                    className={"xp-story-card " + mentorTones[i]}
+                    key={label}
+                  >
                     <span className="xp-story-index">0{i + 1}</span>
-                    <Glyph
-                      name={workflowGlyphs[i]}
-                      spin={i % 2 === 0}
-                      className="xp-wf-gl"
-                    />
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
-                </article>
-              ))}
+                    <h3>{label}</h3>
+                    <p>{text}</p>
+                  </article>
+                ))}
+              </div>
+
+              <div className="wk-grid">
+                <ProofMedia
+                  assetId="expertise/mentoring-before"
+                  kicker="Before"
+                  title="Initial visual concepts"
+                  desc="Early variations that drifted away from the client’s established identity."
+                  note="off-brand drift"
+                />
+                <ProofMedia
+                  assetId="expertise/mentoring-after"
+                  kicker="After"
+                  title="Revised editorial concept"
+                  desc="Asymmetrical typography and overlapping editorial layout aligned with the brand."
+                  contain
+                  note="client selected"
+                />
+              </div>
             </div>
-          </section>
-        )}
-      </div>
-    </section>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Chapter 04 (Dark Gray Cut-Paper Band): Workflow Ownership ---------- */}
+      {show("workflow") && (
+        <section
+          className="band wl-dec-band wl-tone-panel xp2-band"
+          id="workflow"
+          aria-labelledby="xp-wf-h"
+        >
+          <CutEdge fill="#161616" />
+          <div className="band-fill band-paper">
+            <div className="wrap wl-ch is-band-ch">
+              <div className="wl-chl">
+                <span className="wl-no">04</span>
+                <span className="wl-nm">Workflow ownership</span>
+              </div>
+              <div className="wl-body">
+                <h2 id="xp-wf-h">Keeping design and delivery aligned</h2>
+                <p className="wl-lead">
+                  Structuring tools, teams, and quality control so design,
+                  development, and testing stay aligned at scale.
+                </p>
+              </div>
+              <div className="wl-media-full">
+                <ol className="xp-wf-list xp2-wf-list">
+                  {workflow.map(([title, desc], i) => (
+                    <li key={title} className="xp-wf-row">
+                      <span className="hand xp-wf-num">0{i + 1}</span>
+                      <h3>{title}</h3>
+                      <p>{desc}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+          <CutEdge fill="#161616" flip />
+        </section>
+      )}
+    </div>
   );
 }
