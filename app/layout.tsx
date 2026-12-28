@@ -24,6 +24,21 @@ const hand = localFont({
   variable: "--hand",
 });
 
+// Only the letters used by the rotating greeting in the home page headline.
+const greetingArabic = localFont({
+  src: "./fonts/greeting-arabic.woff2",
+  weight: "700",
+  variable: "--greeting-ar",
+  adjustFontFallback: false,
+});
+
+const greetingKorean = localFont({
+  src: "./fonts/greeting-korean.woff2",
+  weight: "700",
+  variable: "--greeting-ko",
+  adjustFontFallback: false,
+});
+
 export const metadata = {
   title: {
     default: "Sarah Samy | Senior Visual Designer",
@@ -38,7 +53,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html
       lang="en"
       id="top"
-      className={display.variable + " " + body.variable + " " + hand.variable}
+      className={[display, body, hand, greetingArabic, greetingKorean]
+        .map((font) => font.variable)
+        .join(" ")}
     >
       <body>
         <GlyphSprite />

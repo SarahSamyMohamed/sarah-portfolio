@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroGreeting from "./hero-greeting";
 import HomeMotion from "./home-motion";
 import TallyProof from "./tally-proof";
 import PathTimeline from "./path-timeline";
@@ -79,7 +80,7 @@ export default function Home() {
       <section className="wrap proof-hero" aria-labelledby="hero-h">
         <h1 id="hero-h" className="proof-h1">
           <span>
-            Hi, I turn <em className="accent-red">messy</em>
+            <HeroGreeting />, I turn <em className="accent-red">messy</em>
           </span>
           <span>products into</span>
           <span>

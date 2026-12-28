@@ -607,22 +607,93 @@ h2.lead {
   pointer-events: none;
 }
 
-.proof-h1 span {
+.proof-h1 > span {
   display: block;
   width: fit-content;
   pointer-events: auto;
 }
 
-.proof-h1 span:nth-child(2) {
+.proof-h1 > span:nth-child(2) {
   margin-left: clamp(0px, 11vw, 13rem);
 }
 
-.proof-h1 span:nth-child(3) {
+.proof-h1 > span:nth-child(3) {
   margin-left: clamp(0px, 3.2vw, 4rem);
 }
 
-.proof-h1 span:nth-child(4) {
+.proof-h1 > span:nth-child(4) {
   margin-left: clamp(0px, 20vw, 24rem);
+}
+
+/* Rotating greeting: each word has its own width so the headline glides. */
+.greeting {
+  display: inline-grid;
+  grid-template-columns: 100%;
+  align-items: baseline;
+  justify-items: start;
+  width: 1.05em;
+  line-height: 0;
+  white-space: nowrap;
+  transition: width 0.6s var(--ease);
+}
+
+.greeting[data-lang="ar"] {
+  width: 1.17em;
+}
+
+.greeting[data-lang="ko"] {
+  width: 1.15em;
+}
+
+.greeting-word {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.22em);
+  transition:
+    opacity 0.35s ease,
+    transform 0.6s var(--ease);
+}
+
+.greeting-word.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.greeting-word[lang="ar"] {
+  font-family: var(--greeting-ar), "Geeza Pro", "Noto Naskh Arabic", serif;
+  font-weight: 700;
+  font-size: 0.8em;
+}
+
+.greeting-word[lang="ko"] {
+  font-family: var(--greeting-ko), "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  font-weight: 700;
+  font-size: 0.62em;
+  letter-spacing: -0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greeting,
+  .greeting[data-lang] {
+    width: 1.05em;
+  }
+
+  .greeting-word,
+  .greeting-word.is-on {
+    opacity: 0;
+    transform: none;
+    transition: none;
+  }
+
+  .greeting-word[lang="en"] {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 350px) {
+  .proof-h1 {
+    font-size: 2.3rem;
+  }
 }
 
 .me {
@@ -3133,9 +3204,9 @@ h2.lead {
   .laptop-screen {
     border-radius: 5px;
   }
-  .proof-h1 span:nth-child(2),
-  .proof-h1 span:nth-child(3),
-  .proof-h1 span:nth-child(4) {
+  .proof-h1 > span:nth-child(2),
+  .proof-h1 > span:nth-child(3),
+  .proof-h1 > span:nth-child(4) {
     margin-left: 0;
   }
 }
