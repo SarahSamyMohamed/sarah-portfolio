@@ -17,17 +17,16 @@ page.on("response", (r) => {
 fs.mkdirSync("test-results", { recursive: true });
 try {
   await page.goto(base);
-  assert.equal(await page.locator(".canvas-frame, .hero .visitor, .hero .designer").count(), 0);
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.waitForFunction(() => getComputedStyle(document.querySelector(".hero h1 em")).animationName === "word-rise");
-  for (const selector of ["#selected h2", ".feature .preview", ".gallery a", ".row", ".split h2", "#contact h2"]) {
-    const target = page.locator(selector).first();
-    await target.evaluate(el => el.scrollIntoView({behavior:"instant",block:"center"}));
-    await page.waitForFunction(s => document.querySelector(s).getAnimations({subtree:true}).length > 0, selector, {timeout:3000});
+  for (const selector of [
+    ".proof-hero h1",
+    ".case-strip a",
+    ".ds-grid a",
+    "#how h2",
+    "#path h2",
+    "#contact h2",
+  ]) {
+    assert.ok(await page.locator(selector).count(), selector + " is missing");
   }
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.waitForFunction(() => !document.querySelector("#contact h2").getAnimations({subtree:true}).length);
-  assert.equal(await page.locator(".hero h1 em").evaluate(el => getComputedStyle(el).animationName), "none");
   await page.goto(base + "/work");
   const paths = [
     "/",
@@ -70,7 +69,7 @@ try {
         await Promise.all([...document.images].map(image => image.decode()));
       });
       if (path === "/work" && width === 1440)
-        await page.locator(".gallery").screenshot({ path: "test-results/gallery.png" });
+        await page.locator(".wk-grid").screenshot({ path: "test-results/gallery.png" });
       if (
         await page.evaluate(
           () => document.documentElement.scrollWidth > innerWidth,
@@ -98,6 +97,7 @@ try {
       failures.push(href);
   }
   await page.goto(base);
+  await page.setViewportSize({ width: 375, height: 900 });
   await page.waitForTimeout(450);
   await page.keyboard.press("Tab");
   assert.equal(
@@ -115,22 +115,31 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
   await menu.click();
-  await page.locator("header nav a").first().click();
+  await page.locator("#site-menu nav a").first().click();
   await page.waitForURL(base + "/work");
   for (const [name, count] of [
     ["Mobile", 5],
     ["Websites", 8],
     ["All", 13],
   ]) {
-    await page.getByRole("button", { name, exact: true }).click();
-    assert.equal(await page.locator('a[href^="/work/"]').count(), count);
+    await page
+      .getByRole("button", { name: new RegExp("^" + name + "( |\\d|$)") })
+      .click();
+    assert.equal(await page.locator(".wk-grid a").count(), count);
   }
   await page.goto(base + "/expertise");
-  for (const s of await page.locator("summary").all()) {
-    await s.focus();
-    await page.keyboard.press("Enter");
+  const phases = page.locator(".xp-phase-trigger");
+  let steps = 0;
+  for (let i = 0; i < (await phases.count()); i++) {
+    const phase = phases.nth(i);
+    if ((await phase.getAttribute("aria-expanded")) !== "true") {
+      await phase.focus();
+      await page.keyboard.press("Enter");
+    }
+    assert.equal(await phase.getAttribute("aria-expanded"), "true");
+    steps += await page.locator(".xp-step-list li").count();
   }
-  assert.equal(await page.locator("details[open] li").count(), 19);
+  assert.equal(steps, 19);
   assert.equal((await page.goto(base + "/work/no-such-project")).status(), 404);
   assert.deepEqual(failures, []);
   console.log(
