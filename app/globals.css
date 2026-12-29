@@ -15,6 +15,7 @@
   --gap: clamp(16px, 2vw, 28px);
   --display: var(--gloock), Georgia, "Times New Roman", serif;
   --head: var(--gloock), Georgia, "Times New Roman", serif;
+  --logo: var(--barlow), "Barlow Condensed", "Arial Narrow", sans-serif;
   --body: var(--geist), "Helvetica Neue", Arial, sans-serif;
   --script: var(--hand), "Segoe Print", "Bradley Hand", cursive;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -265,17 +266,64 @@ h2.lead {
 }
 
 .mast-name {
-  font-family: var(--display);
-  font-size: 1.38rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--logo);
+  font-weight: 800;
+  font-size: 1.72rem;
+  letter-spacing: 0.02em;
+  line-height: 0.88;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
   color: var(--color-ink);
+  transition: color 0.2s var(--ease);
+}
+
+.mast-word {
+  display: inline-block;
+}
+
+.mast-dot {
+  display: inline-block;
+  width: 0.25em;
+  height: 0.25em;
+  margin-left: 0.055em;
+  border-radius: 50%;
+  background: var(--color-red);
+  transform-origin: center bottom;
+  transition: transform 0.22s var(--ease);
 }
 
 .mast-name:hover {
   color: var(--color-mustard);
+}
+
+.mast-name:hover .mast-dot,
+.mast-name:focus-visible .mast-dot {
+  animation: mast-dot-hop 0.56s cubic-bezier(0.28, 0.84, 0.42, 1) both;
+}
+
+@keyframes mast-dot-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(0) scale(1.28, 0.72);
+  }
+  48% {
+    transform: translateY(-0.34em) scale(0.86, 1.18);
+  }
+  72% {
+    transform: translateY(0) scale(1.2, 0.82);
+  }
+  86% {
+    transform: translateY(-0.1em) scale(0.95, 1.06);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
 }
 
 .mast-nav {
@@ -3492,16 +3540,34 @@ h2.lead {
 }
 
 .xp-story-card.c-panel {
+  background: var(--color-panel);
   border: 1px solid var(--color-rule);
+  color: #fff;
   transform: rotate(-0.8deg);
 }
 
+.xp-story-card.c-panel .xp-story-index {
+  color: var(--color-mustard);
+}
+
+.xp-story-card.c-panel h3 {
+  color: #fff;
+}
+
+.xp-story-card.c-panel p {
+  color: var(--color-muted);
+}
+
 .xp-story-card.c-mustard {
+  background: var(--color-mustard);
+  border: 1px solid var(--color-mustard);
   color: #000;
   transform: rotate(0.9deg) translateY(6px);
 }
 
 .xp-story-card.c-paper {
+  background: #fff;
+  border: 1px solid #fff;
   color: #000;
   transform: rotate(-0.6deg);
 }
@@ -4395,5 +4461,380 @@ h2.lead {
   border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
+/* ---------- Opening Red-Dot Logo Animation ---------- */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  background: var(--color-canvas);
+  cursor: pointer;
+  overflow: hidden;
+  border-bottom: 3px solid var(--color-mustard);
+  animation: intro-curtain-lift 0.52s cubic-bezier(0.76, 0, 0.24, 1) 2.32s forwards;
+}
 
+.intro-stage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 16px;
+}
 
+.intro-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  font-family: var(--logo);
+  font-weight: 800;
+  font-size: clamp(4.2rem, 12vw, 9.2rem);
+  line-height: 0.78;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  user-select: none;
+  animation: intro-mark-settle 0.36s var(--ease) 2.18s forwards;
+}
+
+.intro-letter {
+  display: inline-block;
+  transform-origin: center bottom;
+  opacity: 0;
+}
+
+/* Each letter pops in early, then ducks right as the red dot bounces off it */
+.intro-l-0 {
+  animation:
+    intro-letter-in 0.22s var(--ease) 0.04s forwards,
+    intro-letter-duck 0.24s cubic-bezier(0.25, 0.9, 0.35, 1) 0.3s forwards;
+}
+
+.intro-l-1 {
+  animation:
+    intro-letter-in 0.22s var(--ease) 0.09s forwards,
+    intro-letter-duck 0.24s cubic-bezier(0.25, 0.9, 0.35, 1) 0.6s forwards;
+}
+
+.intro-l-2 {
+  animation:
+    intro-letter-in 0.22s var(--ease) 0.14s forwards,
+    intro-letter-duck 0.24s cubic-bezier(0.25, 0.9, 0.35, 1) 0.9s forwards;
+}
+
+.intro-l-3 {
+  animation:
+    intro-letter-in 0.22s var(--ease) 0.19s forwards,
+    intro-letter-duck 0.24s cubic-bezier(0.25, 0.9, 0.35, 1) 1.2s forwards;
+}
+
+.intro-l-4 {
+  animation:
+    intro-letter-in 0.22s var(--ease) 0.24s forwards,
+    intro-letter-duck 0.24s cubic-bezier(0.25, 0.9, 0.35, 1) 1.5s forwards;
+}
+
+.intro-dot-slot {
+  position: relative;
+  display: inline-block;
+  width: 0.25em;
+  height: 0.25em;
+  margin-left: 0.055em;
+  margin-bottom: 0.01em;
+  flex-shrink: 0;
+}
+
+.intro-halo {
+  position: absolute;
+  inset: -42%;
+  border-radius: 50%;
+  border: 3px solid var(--color-mustard);
+  opacity: 0;
+  transform: scale(0.35);
+  pointer-events: none;
+  animation: intro-halo-pop 0.52s var(--ease) 1.78s forwards;
+}
+
+.intro-ball-x {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: intro-ball-x 2s linear 0.06s both;
+}
+
+.intro-ball-y {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: intro-ball-y 2s linear 0.06s both;
+}
+
+.intro-ball-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--color-red);
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  animation: intro-ball-squash 2s linear 0.06s both;
+}
+
+.intro-baseline {
+  width: 102%;
+  height: 2px;
+  margin-top: clamp(14px, 1.9vw, 22px);
+  border-radius: 999px;
+  background: rgba(234, 184, 85, 0.55);
+  transform-origin: left center;
+  animation: intro-line-draw 0.55s var(--ease) 0.05s both;
+}
+
+@keyframes intro-letter-in {
+  0% {
+    opacity: 0;
+    transform: translateY(0.28em);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-letter-duck {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  32% {
+    transform: translateY(0.055em) scale(1.06, 0.89);
+  }
+  68% {
+    transform: translateY(-0.025em) scale(0.97, 1.035);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* Horizontal glide across S -> A -> R -> A -> H -> period */
+@keyframes intro-ball-x {
+  0% {
+    transform: translateX(-2.22em);
+  }
+  12% {
+    transform: translateX(-2.02em);
+  }
+  27% {
+    transform: translateX(-1.60em);
+  }
+  42% {
+    transform: translateX(-1.18em);
+  }
+  57% {
+    transform: translateX(-0.77em);
+  }
+  72% {
+    transform: translateX(-0.37em);
+  }
+  81% {
+    transform: translateX(-0.10em);
+  }
+  86% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Vertical playful hop arcs synced with the 5 letters & final slam */
+@keyframes intro-ball-y {
+  0% {
+    transform: translateY(-1.55em);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  12% {
+    transform: translateY(-0.72em);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  19.5% {
+    transform: translateY(-1.24em);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  27% {
+    transform: translateY(-0.72em);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  34.5% {
+    transform: translateY(-1.38em);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  42% {
+    transform: translateY(-0.72em);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  49.5% {
+    transform: translateY(-1.52em);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  57% {
+    transform: translateY(-0.72em);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  64.5% {
+    transform: translateY(-1.18em);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  72% {
+    transform: translateY(-0.72em);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  79% {
+    transform: translateY(-1.12em);
+    animation-timing-function: cubic-bezier(0.58, 0, 1, 0.42);
+  }
+  86% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  91% {
+    transform: translateY(-0.26em);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  95.5% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  97.8% {
+    transform: translateY(-0.07em);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Tactile squash & stretch matching every bounce contact */
+@keyframes intro-ball-squash {
+  0% {
+    opacity: 0;
+    transform: scale(0.86, 1.16);
+  }
+  4% {
+    opacity: 1;
+    transform: scale(0.88, 1.14);
+  }
+  12% {
+    transform: scale(1.32, 0.72);
+  }
+  16% {
+    transform: scale(0.86, 1.18);
+  }
+  23% {
+    transform: scale(0.92, 1.1);
+  }
+  27% {
+    transform: scale(1.3, 0.74);
+  }
+  31% {
+    transform: scale(0.84, 1.2);
+  }
+  38% {
+    transform: scale(0.9, 1.12);
+  }
+  42% {
+    transform: scale(1.32, 0.72);
+  }
+  46% {
+    transform: scale(0.84, 1.22);
+  }
+  53% {
+    transform: scale(0.9, 1.12);
+  }
+  57% {
+    transform: scale(1.3, 0.74);
+  }
+  61% {
+    transform: scale(0.88, 1.14);
+  }
+  68% {
+    transform: scale(0.92, 1.09);
+  }
+  72% {
+    transform: scale(1.28, 0.76);
+  }
+  76% {
+    transform: scale(0.84, 1.22);
+  }
+  83% {
+    transform: scale(0.84, 1.22);
+  }
+  86% {
+    transform: scale(1.42, 0.62);
+  }
+  91% {
+    transform: scale(0.9, 1.12);
+  }
+  95.5% {
+    transform: scale(1.14, 0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes intro-halo-pop {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@keyframes intro-line-draw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes intro-mark-settle {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-curtain-lift {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain {
+    display: none !important;
+  }
+  .mast-name:hover .mast-dot,
+  .mast-name:focus-visible .mast-dot {
+    animation: none;
+  }
+}

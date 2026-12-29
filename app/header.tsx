@@ -33,8 +33,14 @@ export default function Header() {
     <>
       <header className="mast">
         <div className="wrap mast-inner">
-          <Link className="mast-name" href="/" onClick={() => setOpen(false)}>
-            Sarah Samy
+          <Link
+            className="mast-name"
+            href="/"
+            aria-label="Sarah Samy — Home"
+            onClick={() => setOpen(false)}
+          >
+            <span className="mast-word">SARAH</span>
+            <span className="mast-dot" aria-hidden="true" />
           </Link>
 
           <nav className="mast-nav" aria-label="Main">
