@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { about } from "@/data/content";
 import { media } from "@/data/media";
-import { CutEdge, HandRing } from "../proof-marks";
+import { CutEdge } from "../proof-marks";
 import PathTimeline from "../path-timeline";
 
 export const metadata = {
@@ -66,10 +66,12 @@ export default function About() {
         <div className="band-fill band-mustard">
           <div className="wrap about-band-inner">
             <div className="about-band-head">
-              <h2 id="highlights-h">Career highlights</h2>
-              <span className="numwrap about-ring-num">
+              <h2 id="highlights-h">
+                Career highlights<em className="accent-red">.</em>
+              </h2>
+              <span className="about-ring-num">
                 <span className="big">~80%</span>
-                <HandRing />
+                <span className="about-ring-sub">setup time saved</span>
               </span>
             </div>
 

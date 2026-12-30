@@ -52,8 +52,8 @@ export default function DesignShowcaseGrid({ items }: { items: Project[] }) {
         </div>
       </div>
 
-      <div className="ds-grid">
-        {filtered.map((p) => {
+      <div className="ds-grid jb-archive-grid">
+        {filtered.map((p, idx) => {
           const cover = media[p.slug + "/cover"];
           const fallback =
             p.slug === "orbion-ai"
@@ -64,8 +64,12 @@ export default function DesignShowcaseGrid({ items }: { items: Project[] }) {
           const excerpt = p.description.split(". ")[0] + ".";
 
           return (
-            <Link key={p.slug} href={"/work/" + p.slug} className="ds-card">
-              <div className="ds-media">
+            <Link
+              key={p.slug}
+              href={"/work/" + p.slug}
+              className="ds-card jb-arc-card"
+            >
+              <div className="ds-media jb-arc-media">
                 {img?.status === "available" && (
                   <Image
                     src={img.src}
@@ -75,13 +79,21 @@ export default function DesignShowcaseGrid({ items }: { items: Project[] }) {
                     sizes="(max-width:760px) 92vw, (max-width:1100px) 46vw, 32vw"
                   />
                 )}
+                <span className="jb-arc-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </div>
-              <div className="ds-meta">
-                <span className="ds-kind">{kind}</span>
+              <div className="ds-meta jb-arc-meta">
+                <div className="jb-arc-top">
+                  <span className="ds-kind">{kind}</span>
+                  <span className="jb-arc-num" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
+                </div>
                 <h3>{p.name}</h3>
                 <p>{excerpt}</p>
-                <span className="ds-go">
-                  View project <span aria-hidden="true">→</span>
+                <span className="jb-arc-go">
+                  Open project <span aria-hidden="true">→</span>
                 </span>
               </div>
             </Link>

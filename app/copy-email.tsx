@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export default function CopyEmail({ email }: { email: string }) {
+export default function CopyEmail({
+  email,
+  className,
+}: {
+  email: string;
+  className?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -18,7 +24,7 @@ export default function CopyEmail({ email }: { email: string }) {
   return (
     <button
       type="button"
-      className="proof-copy"
+      className={className ? `proof-copy ${className}` : "proof-copy"}
       onClick={handleCopy}
       aria-live="polite"
     >

@@ -3,114 +3,155 @@ import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { art, media } from "@/data/media";
 
-function getCardImage(p: Project) {
+function resolveProjectImage(p: Project) {
   const cover = media[p.slug + "/cover"];
-  if (cover && cover.status === "available") return cover;
-  const file = p.premise
-    ? "cover"
-    : p.slug === "orbion-ai"
-      ? "dark-01"
-      : art[p.slug][0];
-  return media[p.slug + "/" + file];
+  if (cover?.status === "available") return cover;
+  const fallbackKey =
+    p.slug === "orbion-ai" ? "dark-01" : art[p.slug]?.[0];
+  return fallbackKey ? media[p.slug + "/" + fallbackKey] : undefined;
 }
 
-function ProjectTile({ p, duplicate = false }: { p: Project; duplicate?: boolean }) {
-  const img = getCardImage(p);
-  const hasFullCover = Boolean(
-    media[p.slug + "/cover"] && media[p.slug + "/cover"].status === "available",
-  );
-  const isPhone = !hasFullCover && !p.premise && p.mobile;
-  const isWebsite = !hasFullCover && !p.premise && !p.mobile;
-  const kind = p.premise
-    ? p.mobile
-      ? "Case study · Mobile"
-      : "Case study · Web"
+function MarqueeCard({
+  p,
+  index,
+  isClone = false,
+  eager = false,
+}: {
+  p: Project;
+  index: number;
+  isClone?: boolean;
+  eager?: boolean;
+}) {
+  const img = resolveProjectImage(p);
+  const shortTitle = p.name.split(" — ")[0].split(" (")[0];
+  const isCaseStudy = Boolean(p.premise);
+  const category = isCaseStudy
+    ? "Case study"
     : p.mobile
       ? "Mobile app"
       : "Website";
-  const desc = p.premise || p.description.split(". ")[0] + ".";
 
   return (
     <Link
       href={"/work/" + p.slug}
-      className="mq-card"
-      tabIndex={duplicate ? -1 : undefined}
-      aria-hidden={duplicate || undefined}
-      draggable={false}
+      className={"kp-peek-card kp-mq-card" + (isCaseStudy ? " is-case" : "")}
+      tabIndex={isClone ? -1 : undefined}
     >
-      <div
-        className={
-          "mq-media" +
-          (isPhone ? " is-phone" : "") +
-          (isWebsite ? " is-website" : "")
-        }
-      >
-        {img && img.status === "available" ? (
+      <div className="kp-peek-media kp-mq-media">
+        {img?.status === "available" && (
           <Image
             src={img.src}
-            alt={duplicate ? "" : img.alt}
+            alt={isClone ? "" : img.alt}
             width={img.width}
             height={img.height}
-            draggable={false}
-            sizes="(max-width:760px) 82vw, 440px"
+            loading={eager ? "eager" : "lazy"}
+            priority={eager}
+            sizes="(max-width: 720px) 280px, (max-width: 1120px) 330px, 380px"
           />
-        ) : (
-          <span className="mq-fallback">{p.name}</span>
         )}
-        <span className="mq-go" aria-hidden="true">
-          ↗
-        </span>
-        <span className="mq-ov" aria-hidden="true">
-          <span className="mq-ov-head">
-            <span className="mq-ov-title">{p.name}</span>
+        <span className="kp-peek-scrim kp-mq-scrim" aria-hidden="true" />
+        <div className="kp-mq-top">
+          <span className="kp-mq-title">{shortTitle}</span>
+          <span className="kp-mq-num" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="mq-ov-desc">{desc}</span>
-          <span className="pill pill-line mq-ov-pill">{kind}</span>
-        </span>
-      </div>
-      <div className="mq-meta">
-        <b>{p.name}</b>
-        <em>{kind}</em>
+        </div>
+        <div className="kp-mq-bottom">
+          <span className="kp-mq-cat">
+            <span
+              className={
+                "kp-mq-dot " + (isCaseStudy ? "is-red" : "is-mustard")
+              }
+              aria-hidden="true"
+            />
+            {category}
+          </span>
+          <span className="kp-mq-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </div>
       </div>
     </Link>
   );
 }
 
-export default function WorkMarquee({
-  rowOne,
-  rowTwo,
-}: {
-  rowOne: Project[];
-  rowTwo: Project[];
-}) {
+export default function WorkMarquee({ items }: { items: Project[] }) {
+  // Row 1: All 4 case studies (moves left; repeated twice per half-track so wide screens never show a gap)
+  // Row 2: All 9 visual design projects (moves right)
+  const caseStudies = items.filter((p) => Boolean(p.premise));
+  const visualProjects = items.filter((p) => !p.premise);
+
   return (
-    <div className="mq-wrap">
-      <div
-        className="mq"
-        role="region"
-        aria-label="Case studies, row one"
-      >
-        <div className="mq-track">
-          {rowOne.map((p) => (
-            <ProjectTile key={"a-" + p.slug} p={p} />
-          ))}
-          {rowOne.map((p) => (
-            <ProjectTile key={"b-" + p.slug} p={p} duplicate />
-          ))}
+    <div
+      className="kp-marquee"
+      aria-label="Case studies on row 1 and projects on row 2, moving in opposite directions"
+    >
+      {/* Row 1 — Case studies only (moves left continuously) */}
+      <div className="kp-marquee-viewport">
+        <div className="kp-marquee-track is-left">
+          <div className="kp-marquee-seq">
+            {/* Keep .case-strip wrapping only the 4 unique case study links */}
+            <div className="case-strip kp-marquee-group">
+              {caseStudies.map((p, i) => (
+                <MarqueeCard key={p.slug} p={p} index={i} eager={i < 4} />
+              ))}
+            </div>
+            <div className="kp-marquee-group" aria-hidden="true">
+              {caseStudies.map((p, i) => (
+                <MarqueeCard
+                  key={p.slug + "-fill"}
+                  p={p}
+                  index={i}
+                  isClone
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="kp-marquee-seq" aria-hidden="true">
+            <div className="kp-marquee-group">
+              {caseStudies.map((p, i) => (
+                <MarqueeCard
+                  key={p.slug + "-dup-a"}
+                  p={p}
+                  index={i}
+                  isClone
+                />
+              ))}
+            </div>
+            <div className="kp-marquee-group">
+              {caseStudies.map((p, i) => (
+                <MarqueeCard
+                  key={p.slug + "-dup-b"}
+                  p={p}
+                  index={i}
+                  isClone
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-      <div
-        className="mq mq-rev"
-        role="region"
-        aria-label="Design projects, row two"
-      >
-        <div className="mq-track">
-          {rowTwo.map((p) => (
-            <ProjectTile key={"c-" + p.slug} p={p} />
-          ))}
-          {rowTwo.map((p) => (
-            <ProjectTile key={"d-" + p.slug} p={p} duplicate />
-          ))}
+
+      {/* Row 2 — Projects only (moves right continuously) */}
+      <div className="kp-marquee-viewport">
+        <div className="kp-marquee-track is-right">
+          <div className="kp-marquee-seq">
+            {visualProjects.map((p, i) => (
+              <MarqueeCard key={p.slug} p={p} index={i} />
+            ))}
+          </div>
+
+          <div className="kp-marquee-seq" aria-hidden="true">
+            {visualProjects.map((p, i) => (
+              <MarqueeCard
+                key={p.slug + "-dup"}
+                p={p}
+                index={i}
+                isClone
+              />
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import KonpoRail from "./konpo-rail";
+import HeroGreeting from "./hero-greeting";
 import { contact, links } from "@/data/content";
 
 const primaryNav = links.filter(([, url]) => url !== "/#contact");
@@ -31,10 +33,12 @@ export default function Header() {
 
   return (
     <>
-      <header className="mast">
-        <div className="wrap mast-inner">
+      <KonpoRail onMenuToggle={() => setOpen((v) => !v)} menuOpen={open} />
+
+      <header className="mast kp-topbar">
+        <div className="kp-top-left">
           <Link
-            className="mast-name"
+            className="mast-name kp-brand"
             href="/"
             aria-label="Sarah Samy — Home"
             onClick={() => setOpen(false)}
@@ -43,7 +47,7 @@ export default function Header() {
             <span className="mast-dot" aria-hidden="true" />
           </Link>
 
-          <nav className="mast-nav" aria-label="Main">
+          <nav className="kp-top-nav" aria-label="Main">
             {primaryNav.map(([name, url]) => {
               const active = path === url || path.startsWith(url + "/");
               return (
@@ -51,28 +55,38 @@ export default function Header() {
                   key={url}
                   href={url}
                   aria-current={active ? "page" : undefined}
+                  className={active ? "kp-nav-active" : undefined}
                 >
                   {name}
                 </Link>
               );
             })}
           </nav>
+        </div>
 
-          <div className="mast-actions">
-            <Link className="mast-cta" href="/#contact">
-              Let’s talk
-            </Link>
-            <button
-              ref={buttonRef}
-              type="button"
-              className="mast-burger"
-              aria-expanded={open}
-              aria-controls="site-menu"
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? "Close" : "Menu"}
-            </button>
-          </div>
+        <div className="kp-top-right">
+          <span className="kp-greeting">
+            <HeroGreeting />
+            <span className="kp-greeting-ex" aria-hidden="true">
+              !
+            </span>
+          </span>
+
+          <Link className="kp-contact-btn" href="/#contact">
+            <span>Contact</span>
+            <span aria-hidden="true">↗</span>
+          </Link>
+
+          <button
+            ref={buttonRef}
+            type="button"
+            className="mast-burger kp-mobile-menu"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
         </div>
       </header>
 
