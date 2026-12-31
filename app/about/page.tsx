@@ -4,6 +4,7 @@ import { about } from "@/data/content";
 import { media } from "@/data/media";
 import { CutEdge } from "../proof-marks";
 import PathTimeline from "../path-timeline";
+import FooterDotCanvas from "../footer-dot-canvas";
 
 export const metadata = {
   title: "About Sarah Samy Mohamed",
@@ -63,7 +64,13 @@ export default function About() {
 
       <section className="band" aria-labelledby="highlights-h">
         <CutEdge fill="#eab855" />
-        <div className="band-fill band-mustard">
+        <div className="band-fill band-mustard kp-dot-host">
+          <FooterDotCanvas
+            spacing={22}
+            baseAlpha={0.13}
+            maxExtraAlpha={0.44}
+            maxExtraRadius={4.0}
+          />
           <div className="wrap about-band-inner">
             <div className="about-band-head">
               <h2 id="highlights-h">

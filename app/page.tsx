@@ -3,6 +3,7 @@ import HomeMotion from "./home-motion";
 import TallyProof from "./tally-proof";
 import ExpertiseTabs from "./expertise-tabs";
 import WorkMarquee from "./work-marquee";
+import FooterDotCanvas from "./footer-dot-canvas";
 import { about } from "@/data/content";
 import { projects } from "@/data/projects";
 
@@ -53,7 +54,8 @@ export default function Home() {
         </div>
 
         {/* Dotted Showcase Strip — All 13 case studies & projects in 2 opposite-direction rows */}
-        <div className="kp-dot-band kp-hero-cards-band kp-hero-marquee-band">
+        <div className="kp-dot-band kp-dot-host kp-hero-cards-band kp-hero-marquee-band">
+          <FooterDotCanvas />
           <WorkMarquee items={projects} />
         </div>
       </section>

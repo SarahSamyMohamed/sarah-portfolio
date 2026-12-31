@@ -5903,7 +5903,18 @@ body {
   background-color: var(--kp-paper);
 }
 
-/* Interactive halftone dot-matrix canvas echoing Konpo footer */
+/* Interactive halftone dot-matrix canvas shared across all dot backgrounds */
+.kp-dot-host {
+  position: relative;
+  overflow: hidden;
+  background-image: none !important;
+}
+
+.kp-dot-host > :not(.kp-foot-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
 .kp-foot-canvas {
   position: absolute;
   inset: 0;

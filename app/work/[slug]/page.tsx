@@ -5,6 +5,7 @@ import { projects, type Project } from "@/data/projects";
 import { art, media } from "@/data/media";
 import { CutEdge } from "../../proof-marks";
 import LaptopPrototype from "../../laptop-prototype";
+import FooterDotCanvas from "../../footer-dot-canvas";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -343,7 +344,15 @@ function CaseStudyChapter({
         aria-labelledby={"ch-" + index}
       >
         <CutEdge fill={fill} />
-        <div className={"band-fill " + toneClass}>{inner}</div>
+        <div className={"band-fill kp-dot-host " + toneClass}>
+          <FooterDotCanvas
+            spacing={22}
+            baseAlpha={0.12}
+            maxExtraAlpha={0.44}
+            maxExtraRadius={4.0}
+          />
+          {inner}
+        </div>
         <CutEdge fill={fill} flip />
       </section>
     );
@@ -380,7 +389,13 @@ export default async function ProjectDetail(props: Props) {
     <article className="wl-page">
       {/* ---------- Wallester-Inspired Dark Cut-Paper Hero Band ---------- */}
       <header className="wl-hero-band">
-        <div className="band-fill band-paper">
+        <div className="band-fill band-paper kp-dot-host">
+          <FooterDotCanvas
+            spacing={22}
+            baseAlpha={0.14}
+            maxExtraAlpha={0.46}
+            maxExtraRadius={4.0}
+          />
           <div className="wrap wl-hero">
             <div className="wl-top">
               <Link className="wl-action" href="/work">
@@ -583,7 +598,13 @@ export default async function ProjectDetail(props: Props) {
       )}
 
       {/* ---------- Seamless Next-Project Preview ---------- */}
-      <Link className="cs-next" href={"/work/" + next.slug}>
+      <Link className="cs-next kp-dot-host" href={"/work/" + next.slug}>
+        <FooterDotCanvas
+          spacing={22}
+          baseAlpha={0.14}
+          maxExtraAlpha={0.46}
+          maxExtraRadius={4.0}
+        />
         <span className="wrap cs-next-grid">
           <span className="cs-next-copy">
             <span className="hand cs-next-k">

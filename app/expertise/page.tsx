@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CutEdge } from "../proof-marks";
 import ExpertiseShowcase from "./expertise-showcase";
+import FooterDotCanvas from "../footer-dot-canvas";
 
 export const metadata = {
   title: "Expertise — Beyond the UI",
@@ -12,7 +13,13 @@ export default function Expertise() {
   return (
     <>
       <section className="wl-hero-band">
-        <div className="band-fill band-paper">
+        <div className="band-fill band-paper kp-dot-host">
+          <FooterDotCanvas
+            spacing={22}
+            baseAlpha={0.14}
+            maxExtraAlpha={0.46}
+            maxExtraRadius={4.0}
+          />
           <div className="wrap wk-band-inner">
             <p className="p-tag">Beyond the UI</p>
             <div className="wk-title-row">

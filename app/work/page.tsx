@@ -1,6 +1,7 @@
 import Collection from "./collection";
 import Link from "next/link";
 import { CutEdge } from "../proof-marks";
+import FooterDotCanvas from "../footer-dot-canvas";
 
 export const metadata = {
   title: "Selected work",
@@ -12,7 +13,13 @@ export default function Page() {
   return (
     <>
       <section className="wl-hero-band">
-        <div className="band-fill band-paper">
+        <div className="band-fill band-paper kp-dot-host">
+          <FooterDotCanvas
+            spacing={22}
+            baseAlpha={0.14}
+            maxExtraAlpha={0.46}
+            maxExtraRadius={4.0}
+          />
           <div className="wrap wk-band-inner">
             <p className="p-tag">Archive · 2020–2026</p>
             <div className="wk-title-row">

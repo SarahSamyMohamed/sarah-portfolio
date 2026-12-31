@@ -5,6 +5,7 @@ import Image from "next/image";
 import { systems, steps, mentoring, workflow } from "@/data/content";
 import { media } from "@/data/media";
 import { CutEdge } from "../proof-marks";
+import FooterDotCanvas from "../footer-dot-canvas";
 
 type FilterId = "all" | "design-systems" | "process" | "mentoring" | "workflow";
 
@@ -239,7 +240,13 @@ export default function ExpertiseShowcase() {
           aria-labelledby="xp-proc-h"
         >
           <CutEdge fill="#eab855" />
-          <div className="band-fill band-mustard">
+          <div className="band-fill band-mustard kp-dot-host">
+            <FooterDotCanvas
+              spacing={22}
+              baseAlpha={0.12}
+              maxExtraAlpha={0.44}
+              maxExtraRadius={4.0}
+            />
             <div className="wrap wl-ch is-band-ch">
               <div className="wl-chl">
                 <span className="wl-no">02</span>
@@ -376,7 +383,13 @@ export default function ExpertiseShowcase() {
           aria-labelledby="xp-wf-h"
         >
           <CutEdge fill="#161616" />
-          <div className="band-fill band-paper">
+          <div className="band-fill band-paper kp-dot-host">
+            <FooterDotCanvas
+              spacing={22}
+              baseAlpha={0.12}
+              maxExtraAlpha={0.44}
+              maxExtraRadius={4.0}
+            />
             <div className="wrap wl-ch is-band-ch">
               <div className="wl-chl">
                 <span className="wl-no">04</span>
