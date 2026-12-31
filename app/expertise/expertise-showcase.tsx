@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { systems, steps, mentoring, workflow } from "@/data/content";
 import { media } from "@/data/media";
@@ -85,21 +85,76 @@ function ProofMedia({
   note?: string;
 }) {
   const img = media[assetId];
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const playVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.play().catch(() => {});
+  };
+
+  const pauseVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.pause();
+  };
+
+  const toggleVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  };
+
   return (
-    <article className="xp-media-card">
+    <article
+      className={"xp-media-card" + (videoSrc ? " is-video" : "")}
+      onMouseEnter={videoSrc ? playVideo : undefined}
+      onMouseLeave={videoSrc ? pauseVideo : undefined}
+    >
       <div className={"wk-card-media" + (contain ? " is-contain" : "")}>
         {videoSrc ? (
-          <video
-            src={videoSrc}
-            poster={img && img.status === "available" ? img.src : undefined}
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls
-            preload="metadata"
-            aria-label={title}
-          />
+          <>
+            <video
+              ref={videoRef}
+              src={videoSrc + "#t=0.001"}
+              poster={img && img.status === "available" ? img.src : undefined}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={title}
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+            />
+            <button
+              type="button"
+              className={"xp-video-toggle" + (playing ? " is-playing" : "")}
+              aria-label={
+                playing ? `Pause ${title} preview` : `Play ${title} preview`
+              }
+              aria-pressed={playing}
+              onClick={toggleVideo}
+              onFocus={playVideo}
+              onBlur={pauseVideo}
+            >
+              <span className="xp-video-badge" aria-hidden="true">
+                <svg
+                  viewBox="0 0 16 16"
+                  width="10"
+                  height="10"
+                  fill="currentColor"
+                >
+                  <path d="M4 2.5v11l9-5.5L4 2.5Z" />
+                </svg>
+                Hover to play
+              </span>
+            </button>
+          </>
         ) : img && img.status === "available" ? (
           <Image
             src={img.src}

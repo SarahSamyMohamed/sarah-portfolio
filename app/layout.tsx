@@ -161,10 +161,61 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <span className="kp-cell-label">Email</span>
               </a>
 
-              {navLinks.map(([name, url], i) => (
+              {navLinks.map(([name, url]) => (
                 <Link key={url} href={url} className="kp-foot-cell">
                   <span className="kp-cell-icon" aria-hidden="true">
-                    0{i + 1}
+                    {url === "/work" ? (
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="19"
+                        height="19"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
+                        <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
+                        <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
+                        <rect
+                          x="13.5"
+                          y="13.5"
+                          width="7.5"
+                          height="7.5"
+                          rx="1.5"
+                        />
+                      </svg>
+                    ) : url === "/expertise" ? (
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="19"
+                        height="19"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M12 3 3 8l9 5 9-5-9-5Z" />
+                        <path d="m3 13 9 5 9-5" />
+                        <path d="m3 17.5 9 4.5 9-4.5" />
+                      </svg>
+                    ) : (
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="19"
+                        height="19"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4.5 20.2c1.4-3.7 4.2-5.7 7.5-5.7s6.1 2 7.5 5.7" />
+                      </svg>
+                    )}
                   </span>
                   <span className="kp-cell-label">{name}</span>
                 </Link>

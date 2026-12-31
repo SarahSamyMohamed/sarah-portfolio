@@ -34,18 +34,6 @@ export default function Home() {
           </h1>
 
           <div className="kp-hero-subblock">
-            <svg
-              className="kp-globe"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.2" />
-              <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" strokeWidth="1.2" />
-              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="1.2" />
-              <line x1="4.5" y1="7.5" x2="19.5" y2="7.5" stroke="currentColor" strokeWidth="1" />
-              <line x1="4.5" y1="16.5" x2="19.5" y2="16.5" stroke="currentColor" strokeWidth="1" />
-            </svg>
             <p className="kp-hero-sub">
               Senior Visual Designer &amp; Design Systems Expert building clear,
               scalable products across mobile and web.
