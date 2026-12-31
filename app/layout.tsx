@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "./header";
 import CopyEmail from "./copy-email";
+import FooterDotCanvas from "./footer-dot-canvas";
 import { GlyphSprite } from "./glyphs";
 import { contact, links } from "@/data/content";
 import { media } from "@/data/media";
@@ -111,7 +112,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           <footer className="kp-foot" id="contact">
             <div className="kp-foot-band">
-              <div className="kp-foot-halftone" aria-hidden="true" />
+              <FooterDotCanvas />
               <div className="kp-foot-top-row">
                 <h2 className="kp-foot-title">
                   Let’s Talk<em className="kp-red">.</em>

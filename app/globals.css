@@ -5901,42 +5901,17 @@ body {
   border-bottom: 1px solid var(--kp-line);
   padding: clamp(54px, 7vw, 96px) clamp(20px, 4vw, 48px);
   background-color: var(--kp-paper);
-  background-image: radial-gradient(
-    rgba(20, 20, 20, 0.22) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
 }
 
-/* Halftone dot sphere echo from Konpo footer */
-.kp-foot-halftone {
+/* Interactive halftone dot-matrix canvas echoing Konpo footer */
+.kp-foot-canvas {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 240px;
-  height: 240px;
-  transform: translate(-50%, -50%);
-  border-radius: 999px;
-  background-image: radial-gradient(
-    circle,
-    rgba(20, 20, 20, 0.85) 3.5px,
-    transparent 4px
-  );
-  background-size: 16px 16px;
-  -webkit-mask-image: radial-gradient(
-    circle at 50% 50%,
-    #000 32%,
-    rgba(0, 0, 0, 0.45) 56%,
-    transparent 72%
-  );
-  mask-image: radial-gradient(
-    circle at 50% 50%,
-    #000 32%,
-    rgba(0, 0, 0, 0.45) 56%,
-    transparent 72%
-  );
-  opacity: 0.78;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
   pointer-events: none;
+  z-index: 0;
 }
 
 .kp-foot-top-row {
